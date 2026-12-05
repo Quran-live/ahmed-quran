@@ -448,7 +448,7 @@ function goAyah(g){if(mode==="p"){goPage(V(g)[1],true);setTimeout(()=>selG(g,fal
 
 function loc(){if(!D)return;let s,v,p;
  if(mode==="p"){p=curP;const g=D.p[p-1][0][1][0][0];[s]=sa(g);v=V(g)}else{s=curS;v=D.v[s-1][0];p=v[1]}
- $("#locA").textContent="سورة "+D.n[s-1];$("#locB").textContent="الجزء "+ar(v[2])+" · صفحة "+ar(p)}
+ $("#locA").textContent=D.n[s-1];$("#locB").textContent="الجزء "+ar(v[2])+" · صفحة "+ar(p)}
 
 /* ---------- ayah selection ---------- */
 let selected=null;
