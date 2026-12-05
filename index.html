@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>مكتبة أحمد ابن عثمان القرآنية</title>
+<title>مكتبة أحمد القرآنية</title>
 <meta name="theme-color" content="#0b1f1a">
 <meta name="description" content="مكتبة قرآنية صدقة جارية عن أحمد بن عثمان آل عساف الغامدي رحمه الله">
-<meta property="og:title" content="مكتبة أحمد ابن عثمان القرآنية">
+<meta property="og:title" content="مكتبة أحمد القرآنية">
 <meta property="og:description" content="مصحف وتلاوات وتفسير وأذكار، صدقة جارية عن أحمد بن عثمان آل عساف الغامدي رحمه الله">
 <meta property="og:image" content="https://quran-live.github.io/ahmed-quran/og.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="مكتبة أحمد">
-<meta name="application-name" content="مكتبة أحمد">
+<meta name="apple-mobile-web-app-title" content="مكتبة أحمد القرآنية">
+<meta name="application-name" content="مكتبة أحمد القرآنية">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -610,7 +610,7 @@ const SHT="مكتبة قرآنية صدقة جارية عن أحمد بن عثم
 const enc=encodeURIComponent;
 $("#sbtn").innerHTML=`<a href="https://wa.me/?text=${enc(SHT+"\n"+SITE)}" target="_blank" rel="noopener">واتساب</a><a href="https://twitter.com/intent/tweet?text=${enc(SHT)}&url=${enc(SITE)}" target="_blank" rel="noopener">إكس</a><a href="https://t.me/share/url?url=${enc(SITE)}&text=${enc(SHT)}" target="_blank" rel="noopener">تيليجرام</a><button type="button" id="cpl">نسخ الرابط</button>${navigator.share?`<button type="button" id="nsh">مشاركة</button>`:""}`;
 $("#cpl").onclick=async()=>{try{await navigator.clipboard.writeText(SITE);toast("تم نسخ الرابط")}catch(e){toast(SITE)}};
-if($("#nsh"))$("#nsh").onclick=()=>navigator.share({title:"مكتبة أحمد ابن عثمان القرآنية",text:SHT,url:SITE}).catch(()=>{});
+if($("#nsh"))$("#nsh").onclick=()=>navigator.share({title:"مكتبة أحمد القرآنية",text:SHT,url:SITE}).catch(()=>{});
 (()=>{let hit=true;try{hit=!sessionStorage.getItem("v")}catch(e){}
  fetch("https://abacus.jasoncameron.dev/"+(hit?"hit":"get")+"/quran-live-ahmed/visits").then(r=>r.json()).then(d=>{if(typeof d.value!=="number")return;
   try{sessionStorage.setItem("v","1")}catch(e){}const v=$("#vis");v.textContent="عدد زيارات المكتبة: "+ar(d.value.toLocaleString("en-US"));v.hidden=false}).catch(()=>{})})();
@@ -682,7 +682,7 @@ async function duaImage(paras,src){try{await document.fonts.load("700 40px Tajaw
  x.fillStyle="#050c0a";x.fillRect(0,0,W,H);
  const g=x.createRadialGradient(W/2,0,50,W/2,0,900);g.addColorStop(0,"rgba(230,207,154,.16)");g.addColorStop(1,"rgba(230,207,154,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
  x.strokeStyle="#c9a45c";x.lineWidth=3;x.strokeRect(40,40,W-80,H-80);x.lineWidth=1.2;x.strokeRect(58,58,W-116,H-116);
- x.direction="rtl";x.textAlign="center";x.fillStyle="#e6cf9a";x.font="700 34px Tajawal, sans-serif";x.fillText("مكتبة أحمد ابن عثمان القرآنية",W/2,128);
+ x.direction="rtl";x.textAlign="center";x.fillStyle="#e6cf9a";x.font="700 34px Tajawal, sans-serif";x.fillText("مكتبة أحمد القرآنية",W/2,128);
  x.fillStyle="#c9a45c";x.fillRect(W/2-70,152,140,2);
  const top=200,bottom=H-300,maxW=W-220;let fs=52,lines,lh;
  for(;fs>=26;fs-=2){x.font=`400 ${fs}px Tajawal, sans-serif`;lh=fs*1.75;lines=[];paras.forEach((p,i)=>{if(i)lines.push(null);lines.push(...wrapLines(x,p,maxW))});
