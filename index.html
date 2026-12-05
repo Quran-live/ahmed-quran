@@ -13,6 +13,8 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مكتبة أحمد">
+<meta name="application-name" content="مكتبة أحمد">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -55,8 +57,8 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 
 <style>
 .bar{position:sticky;top:var(--top);z-index:10;display:flex;align-items:center;gap:6px;padding:6px max(3vw,10px);background:var(--bg2);border-bottom:1px solid var(--line)}
-.loc{flex:1;text-align:start;min-height:44px;border:0;background:none;padding:0 6px;display:flex;flex-direction:column;justify-content:center;line-height:1.3}
-.loc b{font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.loc span{font-size:12px;color:var(--mute);white-space:nowrap}
+.loc{flex:1;text-align:start;min-height:44px;border:0;background:none;padding:0 6px;display:flex;flex-direction:column;justify-content:center;line-height:1.3;overflow:hidden}
+.loc b{font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.loc span{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
 .seg button{min-height:38px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--mute);font-size:14px}
 .seg button.on{background:var(--gold);color:#0b1f1a;font-weight:700}
@@ -475,7 +477,7 @@ function goAyah(g){if(mode==="p"){goPage(V(g)[1],true);setTimeout(()=>selG(g,fal
 
 function loc(){if(!D)return;let s,v,p;
  if(mode==="p"){p=curP;const g=D.p[p-1][0][1][0][0];[s]=sa(g);v=V(g)}else{s=curS;v=D.v[s-1][0];p=v[1]}
- $("#locA").textContent=D.n[s-1];$("#locB").textContent="الجزء "+ar(v[2])+" · صفحة "+ar(p)}
+ $("#locA").textContent=D.n[s-1];$("#locB").textContent="ج "+ar(v[2])+" · ص "+ar(p)}
 
 /* ---------- ayah selection ---------- */
 let selected=null;
