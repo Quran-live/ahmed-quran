@@ -48,6 +48,7 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 </style>
 <header class="top">
   <div class="ttl">مكتبة أحمد ابن عثمان الغامدي <small>رحمه الله</small></div>
+  <button class="ib" id="fontBtn" type="button" aria-label="حجم خط المصحف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l5-13 5 13M4.8 14.5h6.4"/><path d="M14 19l3.5-9 3.5 9M15.2 16h4.6"/></svg></button>
   <button class="ib" id="night" type="button" aria-label="الوضع الليلي للمصحف" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
   <button class="ib" id="share" type="button" aria-label="شارك المكتبة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
 </header>
@@ -99,7 +100,6 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
     <button class="ib" id="openIdx" type="button" aria-label="الفهرس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
     <button class="loc" id="loc" type="button"><b id="locA">المصحف</b><span id="locB">جارٍ التحميل…</span></button>
     <button class="lsn" id="lsn" type="button" aria-label="استمع للتلاوة"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>استمع</span></button>
-    <div class="fsz"><button type="button" id="fm" aria-label="تصغير الخط">أ−</button><button type="button" id="fp" aria-label="تكبير الخط">أ+</button></div>
     <div class="seg" role="group" aria-label="طريقة العرض"><button type="button" id="mP">صفحات</button><button type="button" id="mC">متصل</button></div>
   </div>
   <div class="pager" id="pager" dir="rtl" aria-label="صفحات المصحف"></div>
@@ -298,6 +298,7 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 .act .p{background:var(--gold);color:#0b1f1a;font-weight:700}
 .tay{font-size:23px;line-height:2;color:var(--gold2);margin:6px 0 14px}.ttx{font-size:17px;line-height:2;margin:0}.tnote{color:var(--mute);font-size:13px;margin:0 0 8px}
 body.night .pager,body.night .cv{background:#0f1613;color:#e8e0cb}body.night .pg{color:#e8e0cb}body.night .ph,body.night .pgf,body.night .cv .m{color:#a9b8ae}body.night .sh{background:linear-gradient(#1b2a24,#14211c);border-color:#8f7440;color:#e6cf9a}body.night .bs,body.night .cv h2,body.night .cv .bsm{color:#e6cf9a}body.night .w.e{color:#c9a45c}body.night .w.sel{background:#4a3f22}body.night .w.now{background:#1f4a38}
+.fopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fopts button{min-height:78px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:Hafs,"Amiri Quran",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.fopts button small{font-family:Tajawal,sans-serif;font-size:13px;color:var(--mute)}.fopts button.on{border-color:var(--gold);background:#1b3a2f}.fnote{color:var(--mute);font-size:14px;line-height:1.8;margin:14px 0 0}
 .toast{position:fixed;bottom:calc(var(--nav) + var(--pl) + 14px);left:50%;transform:translateX(-50%);z-index:50;background:var(--gold);color:#0b1f1a;padding:10px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap}
 .toast.on{opacity:1}
 </style>
@@ -320,6 +321,12 @@ body.night .pager,body.night .cv{background:#0f1613;color:#e8e0cb}body.night .pg
     <div class="qr"><img src="qr.png" alt="رمز QR لرابط المكتبة" width="300" height="300"><a href="qr.png" download="مكتبة-أحمد-QR.png">حفظ الرمز</a></div>
   </div>
   <div class="inst" id="inst">أضف المكتبة لشاشة جوالك الرئيسية لتفتحها مثل التطبيق: في الآيفون اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية»، وفي الأندرويد افتح قائمة المتصفح ثم «إضافة إلى الشاشة الرئيسية». <button class="btn p" id="inBtn" type="button" hidden style="margin-top:8px">أضفها الآن</button></div>
+  </div></div></div>
+<div class="sheet" id="fsheet" role="dialog" aria-modal="true" aria-label="حجم خط المصحف"><div class="sbox" style="top:auto">
+  <div class="shd"><h3>حجم خط المصحف</h3><button class="ib" id="fClose" type="button" aria-label="إغلاق">✕</button></div>
+  <div class="sbody" style="padding:4px 16px calc(22px + env(safe-area-inset-bottom))">
+    <div class="fopts" id="fopts"></div>
+    <p class="fnote">صفحات المصحف لها حجم ثابت مثل المصحف الورقي، فإذا اخترت خطاً أكبر يتحول العرض إلى «متصل» من نفس الموضع، وترجع للصفحات من زر «صفحات».</p>
   </div></div></div>
 <div class="hint" id="hint" hidden><span>اضغط على أي آية لتسمعها بصوت القارئ أو تقرأ تفسيرها، أو اضغط «استمع» فوق.</span><button type="button" id="hX" aria-label="إغلاق">✕</button></div>
 <div class="toast" id="toast"></div>
@@ -457,8 +464,6 @@ function renderCont(s,focusA){curS=s;st.set("cs",s);const v=D.v[s-1],b=s!==1&&s!
  $("#cpv").onclick=()=>{renderCont(s-1);scrollTo(0,0)};$("#cnx").onclick=()=>{renderCont(s+1);scrollTo(0,0)};
  markNow($("#cv"));loc();
  if(focusA){const e=$(`#cv [data-g="${gOf(s,focusA)}"]`);e&&e.scrollIntoView({block:"center"})}}
-$("#fp").onclick=()=>{fs=Math.min(44,fs+2);st.set("fs",fs);$(".ayat")&&$(".ayat").style.setProperty("--fs",fs+"px")};
-$("#fm").onclick=()=>{fs=Math.max(18,fs-2);st.set("fs",fs);$(".ayat")&&$(".ayat").style.setProperty("--fs",fs+"px")};
 
 function setMode(m,g){mode=m;st.set("mode",m);$("#mP").classList.toggle("on",m==="p");$("#mC").classList.toggle("on",m==="c");
  $("#v-quran").classList.toggle("cont",m==="c");pager.hidden=m!=="p";$("#cv").hidden=m!=="c";
@@ -707,6 +712,16 @@ fetch("hd/meta.json").then(r=>r.json()).then(m=>{const k=((dayN%m.n)+m.n)%m.n;re
  $("#dHadT").textContent=x[0];$("#dHadRef").textContent=x[1]+(x[2]?" · "+x[2]:"");$("#dHadEx").textContent=x[3];
  $("#dHadHi").innerHTML=(x[4]||[]).map(t=>`<li>${esc(t)}</li>`).join("");if(!x[4]||!x[4].length)$("#dHadHi").hidden=true}).catch(()=>{$("#dHadT").textContent="تعذّر تحميل الحديث، تأكد من الاتصال."});
 $("#dHadImg").onclick=()=>{if(dHd)shareDua([dHd[0]],dHd[1]+" · "+dHd[2],"حديث")};
+
+/* ---------- font size for elderly ---------- */
+const FS=[[0,"صفحات المصحف","الحجم الأصلي"],[30,"كبير","عرض متصل"],[38,"أكبر","عرض متصل"],[48,"كبير جداً","عرض متصل"]];
+function fopts(){const cur=mode==="p"?0:fs;$("#fopts").innerHTML=FS.map(o=>`<button type="button" data-f="${o[0]}" class="${(o[0]===0?mode==="p":mode==="c"&&fs===o[0])?"on":""}"><span style="font-size:${o[0]?Math.min(o[0],40):24}px">بِسۡمِ ٱللَّهِ</span><small>${o[1]} · ${o[2]}</small></button>`).join("")}
+$("#fontBtn").onclick=()=>{fopts();$("#fsheet").classList.add("on")};
+$("#fClose").onclick=()=>$("#fsheet").classList.remove("on");$("#fsheet").addEventListener("click",e=>{if(e.target.id==="fsheet")$("#fsheet").classList.remove("on")});
+$("#fopts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!D)return;const v=+b.dataset.f;$("#fsheet").classList.remove("on");
+ if(location.hash&&location.hash!=="#quran")location.hash="#quran";
+ if(!v){if(mode!=="p")setMode("p");return}
+ fs=v;st.set("fs",fs);if(mode!=="c"){const g=D.p[curP-1][0][1][0][0];setMode("c",g)}else{$(".ayat")&&$(".ayat").style.setProperty("--fs",fs+"px")}});
 
 /* ---------- night mode ---------- */
 const setNight=on=>{document.body.classList.toggle("night",on);st.set("night",on?1:0);$("#night").setAttribute("aria-pressed",on)};
