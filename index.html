@@ -167,7 +167,7 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 </div></section>
 
 <style>
-.hij{margin:2px 0 2px;color:var(--gold2);font-size:17px}
+.hij{margin:2px 0 2px;color:var(--gold2);font-size:17px;line-height:1.45}.hij span{display:block}.hij .grg{color:var(--mute);font-size:14.5px}
 .pt2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0}
 .pr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
 .pr b{font-size:17px}.pr span{font-size:20px;color:var(--gold2);font-variant-numeric:tabular-nums}
@@ -630,7 +630,7 @@ function prayerInit(){if(!window.adhan){setTimeout(prayerInit,400);return}
 function calc(){const A=window.adhan,co=new A.Coordinates(pc.la,pc.lo),pr=A.CalculationMethod.UmmAlQura(),now=new Date();
  const T=new A.PrayerTimes(co,now,pr);let nx=PN.map(p=>[p[1],T[p[0]],p[0]]).find(x=>x[1]>now&&x[2]!=="sunrise");
  if(!nx){const t2=new A.PrayerTimes(co,new Date(now.getTime()+864e5),pr);nx=["الفجر",t2.fajr,"fajr"]}
- $("#ploc").textContent="في "+pc.n+"، بطريقة تقويم أم القرى.";try{$("#hij").textContent=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now)}catch(e){}
+ $("#ploc").textContent="في "+pc.n+"، بطريقة تقويم أم القرى.";try{const hj=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now),gr=new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-arab",{day:"numeric",month:"long",year:"numeric"}).format(now)+" م";$("#hij").innerHTML=`<span>${hj}</span><span class="grg">الموافق ${gr}</span>`}catch(e){}
  $("#ptimes").innerHTML=PN.map(p=>`<div class="pr${p[0]===nx[2]?" nx":""}"><b>${p[1]}</b><span>${tfmt(T[p[0]])}</span></div>`).join("");
  $("#nxN").textContent="الصلاة القادمة: "+nx[0];$("#nxT").textContent=tfmt(nx[1]);
  clearInterval(pTick);const upd=()=>{const ms=nx[1]-new Date();if(ms<=0){calc();return}const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);
