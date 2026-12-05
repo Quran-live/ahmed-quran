@@ -214,7 +214,6 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
     <h2>صدقة جارية عن الوالد</h2>
     <p>أحمد بن عثمان آل عساف الغامدي، رحمه الله، توفي سنة ١٤٤٨هـ. هذه المكتبة صدقة جارية عنه: اقرأ فيها كتاب الله، واستمع، واذكر الله، وادعُ له بالرحمة والمغفرة.</p>
     <div class="vis" id="vis" hidden></div>
-    <button class="btn" id="openShare" type="button" style="margin-top:12px">شارك المكتبة</button>
   </div>
   <div class="sg2" role="tablist" style="margin:4px 0 16px"><button id="fs1" type="button" class="on">أدعية للوالد</button><button id="fs2" type="button">من القرآن والسنة</button></div>
   <div id="fp1"><p class="sub">ثلاثون دعاءً، ادعُ له بواحد كل يوم أو بها كلها.</p>
@@ -627,7 +626,7 @@ $("#dq").innerHTML=DQ.map(d=>`<div class="dqc"><p${d[0]?' class="hf"':""}>${d[0]
 const fsw=n=>{$("#fs1").classList.toggle("on",n===1);$("#fs2").classList.toggle("on",n===2);$("#fp1").hidden=n!==1;$("#fp2").hidden=n!==2};
 $("#fs1").onclick=()=>fsw(1);$("#fs2").onclick=()=>fsw(2);
 const openShare=()=>$("#ssheet").classList.add("on"),closeShare=()=>$("#ssheet").classList.remove("on");
-$("#share").onclick=openShare;$("#openShare").onclick=openShare;$("#sClose").onclick=closeShare;
+$("#share").onclick=openShare;$("#sClose").onclick=closeShare;
 $("#ssheet").addEventListener("click",e=>{if(e.target.id==="ssheet")closeShare()});
 $("#lsn").onclick=()=>{if(!D)return;hideHint();if(au.dataset.u&&!au.paused){au.pause();return}
  if(au.dataset.u&&au.paused&&pS){const g0=mode==="p"?D.p[curP-1][0][1][0][0]:gOf(curS,1);const[s0]=sa(g0);if(s0===pS){au.play().catch(()=>{});return}}
