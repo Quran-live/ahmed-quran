@@ -1,4 +1,4 @@
-const SHELL="abuq-shell-v16",DATA="abuq-data-1",AUDIO="abuq-audio-1";
+const SHELL="abuq-shell-v17",DATA="abuq-data-1",AUDIO="abuq-audio-1";
 const SHELL_FILES=["./","index.html","manifest.webmanifest?v=3","icon-192.png","icon-512.png","qr.png","og.png"];
 const DATA_FILES=["m.json","hafs.woff2","r/list.json","r/2.json","r/3.json","r/4.json","r/5.json","r/6.json","r/7.json","r/9.json","r/10.json","r/97.json","hd/meta.json",
  "https://cdn.jsdelivr.net/npm/adhan@4.4.3/lib/bundles/adhan.umd.min.js"];
