@@ -200,7 +200,9 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 .inst{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--mute);font-size:14px;margin-bottom:22px}
 .dcar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none}
 .dcar::-webkit-scrollbar{display:none}
-.dcard{flex:0 0 100%;scroll-snap-align:center;background:#050c0a;border:1px solid var(--gold);border-radius:18px;padding:clamp(20px,4vw,40px);outline:1px solid var(--line);outline-offset:-9px}
+.dnew{background:var(--gold)!important;color:#0b1f1a!important;font-weight:700}
+.dcard.fade{animation:fd .45s ease}@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+.dcard{background:#050c0a;border:1px solid var(--gold);border-radius:18px;padding:clamp(20px,4vw,40px);outline:1px solid var(--line);outline-offset:-9px}
 .dcard p{margin:0;font-size:18px;line-height:2}
 .dcard hr{border:0;margin:16px auto;width:110px;height:1px;background:var(--gold);opacity:.6}
 .dctl{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--mute)}
@@ -216,9 +218,9 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
     <div class="vis" id="vis" hidden></div>
   </div>
   <div class="sg2" role="tablist" style="margin:4px 0 16px"><button id="fs1" type="button" class="on">أدعية للوالد</button><button id="fs2" type="button">من القرآن والسنة</button></div>
-  <div id="fp1"><p class="sub">ثلاثون دعاءً، ادعُ له بواحد كل يوم أو بها كلها.</p>
-  <div class="dcar" id="dcar" tabindex="0" aria-label="الأدعية"></div>
-  <div class="dctl"><button id="dp" type="button">السابق</button><span id="dn"></span><button id="dnx" type="button">التالي</button></div></div>
+  <div id="fp1"><p class="sub">في كل مرة يطلع لك دعاء جديد، وادعُ له قد ما تحب.</p>
+  <div class="dcard" id="dcard" aria-live="polite"></div>
+  <div class="dctl"><button id="dcp" type="button">نسخ الدعاء</button><span id="dn"></span><button id="dnew" type="button" class="dnew">دعاء آخر</button></div></div>
   <div id="fp2" hidden><p class="sub">أدعية للميت والوالدين من القرآن الكريم والسنة النبوية، مع مصدر كل دعاء.</p>
   <div class="dq" id="dq"></div></div>
   <p class="foot">نص المصحف وترتيب صفحاته من مصحف المدينة النبوية بخط مجمع الملك فهد لطباعة المصحف الشريف، وبيانات الكلمات والتوقيتات من Quran.com، والتلاوات من QuranicAudio، والتفسير الميسر وتفسير السعدي، والبحث بالنص الإملائي من مشروع تنزيل، والأذكار من حصن المسلم، والمواقيت بحساب تقويم أم القرى. آخر موضع قراءة والعدّادات تُحفظ في جهازك فقط.</p>
@@ -560,14 +562,14 @@ $("#ring").onclick=()=>{zc[zi]=(zc[zi]||0)+1;st.set("zc",zc);z();try{navigator.v
 $("#zl").addEventListener("click",e=>{const b=e.target.closest("button");if(b){zi=+b.dataset.i;st.set("zi",zi);z()}});
 $("#zr").onclick=()=>{zc[zi]=0;st.set("zc",zc);z()};z();
 
-/* ---------- duas ---------- */
-$("#dcar").innerHTML=DUAS.map((d,i)=>`<div class="dcard" id="d${i}">${d.map(p=>`<p>${esc(p)}</p>`).join("<hr>")}</div>`).join("");
-const car=$("#dcar");let di=0;
-const dshow=()=>$("#dn").textContent="الدعاء "+ar(di+1)+" من "+ar(DUAS.length);
-const dgo=i=>{di=Math.max(0,Math.min(DUAS.length-1,i));$("#d"+di).scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});dshow()};
-car.addEventListener("scroll",()=>{di=Math.round(Math.abs(car.scrollLeft)/car.clientWidth);dshow()},{passive:true});
-$("#dp").onclick=()=>dgo(di-1);$("#dnx").onclick=()=>dgo(di+1);
-car.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")dgo(di+1);if(e.key==="ArrowRight")dgo(di-1)});dshow();
+/* ---------- duas (endless, random) ---------- */
+const POOL=DUAS.flat();let deck=[],dcount=0,curD=[];
+function draw(){if(deck.length<4){deck=POOL.slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}}return deck.splice(0,4)}
+function newDua(){curD=draw();dcount++;const c=$("#dcard");c.classList.remove("fade");void c.offsetWidth;c.classList.add("fade");
+ c.innerHTML=curD.map(p=>`<p>${esc(p)}</p>`).join("<hr>");$("#dn").textContent=dcount===1?"آمين":"دعوت له "+(dcount===2?"مرتين":ar(dcount)+(dcount<=10?" مرات":" مرة"))}
+$("#dnew").onclick=()=>{newDua();$("#dcard").scrollIntoView({behavior:"smooth",block:"nearest"})};
+$("#dcp").onclick=async()=>{try{await navigator.clipboard.writeText(curD.join("\n\n"));toast("نُسخ الدعاء")}catch(e){toast("تعذّر النسخ")}};
+newDua();
 
 /* ---------- share, visits, install ---------- */
 const SHT="مكتبة قرآنية صدقة جارية عن الوالد أحمد بن عثمان آل عساف الغامدي رحمه الله: مصحف وتلاوات وتفسير وأذكار. اقرأ وادعُ له.";
