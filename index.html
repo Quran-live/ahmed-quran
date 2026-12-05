@@ -96,6 +96,11 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 .b{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:#8a6a1e;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 .b.p{background:#0f3a2e;color:var(--paper);border-color:#0f3a2e}
 .b:disabled{opacity:.35}
+.off{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:14px;color:var(--ink);font-size:14.5px}
+.off h4{margin:0 0 6px;color:var(--gold2);font-size:16px}.off p{margin:0 0 10px;color:var(--mute)}.off .osm{font-size:13.5px;margin:10px 0 0}
+.orow{display:flex;align-items:center;justify-content:space-between;gap:10px}.orow+.orow{margin-top:10px}.orow .btn{flex:none}
+.obar{height:6px;border-radius:4px;background:var(--bg2);margin-top:10px;overflow:hidden}.obar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+#pdl.ok{color:#0b1f1a;background:var(--gold2);border-color:var(--gold2);font-size:17px;font-weight:700}#pdl.ing{font-size:11px}
 .state{padding:40px;text-align:center;color:#7a6a3d}
 </style>
 <main>
@@ -268,7 +273,7 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 @media(max-width:600px){.pli{grid-template-columns:minmax(0,1fr) auto}.pc{grid-column:1/-1;justify-content:center;order:2}}
 </style>
 <div class="pl" id="pl" role="region" aria-label="مشغل التلاوة"><div class="pli">
-  <div class="pc"><button type="button" id="ppv" aria-label="السورة السابقة">▶▶</button><button type="button" class="pp" id="ppl" aria-label="تشغيل أو إيقاف">▶</button><button type="button" id="pnx" aria-label="السورة التالية">◀◀</button><button type="button" id="pcl" aria-label="إغلاق المشغل">✕</button></div>
+  <div class="pc"><button type="button" id="ppv" aria-label="السورة السابقة">▶▶</button><button type="button" class="pp" id="ppl" aria-label="تشغيل أو إيقاف">▶</button><button type="button" id="pnx" aria-label="السورة التالية">◀◀</button><button type="button" id="pdl" aria-label="حفظ السورة للاستماع بدون إنترنت" title="حفظ للاستماع بدون إنترنت"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button type="button" id="pcl" aria-label="إغلاق المشغل">✕</button></div>
   <div class="pm"><div class="prw"><b id="pti">—</b><select id="rsel" aria-label="القارئ"></select></div><input type="range" id="psk" min="0" max="1000" value="0" aria-label="موضع التلاوة"></div>
   <div class="pt" id="ptm">٠:٠٠</div>
 </div></div>
@@ -324,6 +329,13 @@ body.night .pager,body.night .cv{background:#0f1613;color:#e8e0cb}body.night .pg
     <div><p class="hd">قال رسول الله ﷺ: «من دلّ على خير فله مثل أجر فاعله» رواه مسلم. انشر المكتبة، ولك وله الأجر بإذن الله.</p>
     <div class="sbtn" id="sbtn"></div></div>
     <div class="qr"><img src="qr.png" alt="رمز QR لرابط المكتبة" width="300" height="300"><a href="qr.png" download="مكتبة-أحمد-QR.png">حفظ الرمز</a></div>
+  </div>
+  <div class="off" id="off"><h4>استخدمها بدون إنترنت</h4>
+   <p>المصحف والأذكار والمسبحة والأدعية ومواقيت الصلاة والقبلة تعمل بدون إنترنت تلقائياً بعد أول فتح للمكتبة.</p>
+   <div class="orow"><span id="oTxt">التفسير وأحاديث السنوات القادمة</span><button class="btn p" id="oDl" type="button">احفظها</button></div>
+   <div class="obar" id="oBar" hidden><i></i></div>
+   <p class="osm">للاستماع بدون إنترنت: شغّل السورة، ثم اضغط زر الحفظ (السهم للأسفل) في مشغل التلاوة.</p>
+   <div class="orow" id="oAu" hidden><span id="oAuT"></span><button class="btn" id="oAuX" type="button">احذفها</button></div>
   </div>
   <div class="inst" id="inst">أضف المكتبة لشاشة جوالك الرئيسية لتفتحها مثل التطبيق: في الآيفون اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية»، وفي الأندرويد افتح قائمة المتصفح ثم «إضافة إلى الشاشة الرئيسية». <button class="btn p" id="inBtn" type="button" hidden style="margin-top:8px">أضفها الآن</button></div>
   </div></div></div>
@@ -524,13 +536,13 @@ const fmt=s=>{s=Math.floor(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/
 function rec(id){if(RC[id])return Promise.resolve(RC[id]);return fetch("r/"+id+".json").then(r=>r.json()).then(d=>RC[id]=d)}
 fetch("r/list.json").then(r=>r.json()).then(l=>{RL=l;if(!l.some(x=>x[0]===rid))rid=7;
  $("#rsel").innerHTML=l.map(x=>`<option value="${x[0]}"${x[0]===rid?" selected":""}>${esc(x[1])}</option>`).join("")}).catch(()=>{});
-$("#rsel").addEventListener("change",e=>{rid=+e.target.value;st.set("rid",rid);if(pS)play(pS,pA,!au.paused)});
+$("#rsel").addEventListener("change",e=>{rid=+e.target.value;st.set("rid",rid);dlUI();if(pS)play(pS,pA,!au.paused)});
 function pui(){$("#ppl").textContent=au.paused?"▶":"❚❚";$("#pti").textContent=pS&&D?"سورة "+D.n[pS-1]+" · آية "+ar(pA):"—"}
 let reqN=0;
 function play(s,a=1,go=true){const n=++reqN;pS=s;pA=a;st.set("ps",s);$("#pl").classList.add("on");setH();pui();follow=true;
  rec(rid).then(R=>{if(n!==reqN)return;const url=R.u[s-1],t=R.t[s-1][a-1][0]/1000;
-  if(au.dataset.u!==url){au.dataset.u=url;au.src=url;au.addEventListener("loadedmetadata",()=>{au.currentTime=t},{once:true})}else au.currentTime=t;
-  if(go)au.play().catch(()=>{});pui()}).catch(()=>toast("تعذّر تحميل التلاوة، تأكد من الاتصال"))}
+  if(au.dataset.u!==url){au.dataset.u=url;au.src=OBJ[url]||url;au.addEventListener("loadedmetadata",()=>{au.currentTime=t},{once:true})}else au.currentTime=t;
+  if(go)au.play().catch(()=>{});pui();dlUI()}).catch(()=>toast("تعذّر تحميل التلاوة، تأكد من الاتصال"))}
 function markNow(root){if(!pS||!au.dataset.u)return;const g=gOf(pS,pA);(root||document).querySelectorAll(`[data-g="${g}"]`).forEach(e=>e.classList.add("now"))}
 function setNow(a){if(a===pA&&$(".w.now"))return;$$(".w.now").forEach(e=>e.classList.remove("now"));pA=a;pui();const g=gOf(pS,a);
  $$(`[data-g="${g}"]`).forEach(e=>e.classList.add("now"));
@@ -541,7 +553,7 @@ au.addEventListener("timeupdate",()=>{if(!au.duration||!pS||!RC[rid])return;$("#
  const ms=au.currentTime*1000,T=RC[rid].t[pS-1];let a=1;for(let i=0;i<T.length;i++){if(ms>=T[i][0])a=i+1;else break}setNow(a)});
 au.addEventListener("play",pui);au.addEventListener("pause",pui);
 au.addEventListener("ended",()=>{if(pS<114)play(pS+1);else pui()});
-au.addEventListener("error",()=>{if(au.dataset.u)toast("تعذّر تشغيل التلاوة، تأكد من الاتصال")});
+au.addEventListener("error",()=>{if(au.dataset.u)toast(navigator.onLine?"تعذّر تشغيل التلاوة، تأكد من الاتصال":"هذه السورة غير محفوظة، احفظها بزر الحفظ وأنت متصل بالإنترنت")});
 $("#psk").addEventListener("input",e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration});
 $("#ppl").onclick=()=>{if(!au.dataset.u){play(pS||curSurah());return}au.paused?au.play().catch(()=>{}):au.pause()};
 $("#ppv").onclick=()=>{if(pS>1)play(pS-1)};$("#pnx").onclick=()=>{if(pS<114)play(pS+1)};
@@ -629,6 +641,41 @@ if($("#nsh"))$("#nsh").onclick=()=>navigator.share({title:"مكتبة أحمد �
 (()=>{let hit=true;try{hit=!sessionStorage.getItem("v")}catch(e){}
  fetch("https://abacus.jasoncameron.dev/"+(hit?"hit":"get")+"/quran-live-ahmed/visits").then(r=>r.json()).then(d=>{if(typeof d.value!=="number")return;
   try{sessionStorage.setItem("v","1")}catch(e){}const v=$("#vis");v.textContent="عدد زيارات المكتبة: "+ar(d.value.toLocaleString("en-US"));v.hidden=false}).catch(()=>{})})();
+/* ---------- offline ---------- */
+const DLSV='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';const AUD="abuq-audio-1",DAT="abuq-data-1",OBJ={};let AUK=new Set(),dlBusy=false;
+const hasC="caches" in window;
+async function audInit(){if(!hasC)return;try{const c=await caches.open(AUD);const ks=await c.keys();AUK=new Set(ks.map(r=>r.url));
+ for(const u of AUK){if(!OBJ[u]){const r=await c.match(u);if(r)OBJ[u]=URL.createObjectURL(await r.blob())}}}catch(e){}offUI();dlUI()}
+function curUrl(){const R=RC[rid];return R&&pS?R.u[pS-1]:null}
+function dlUI(){const b=$("#pdl");if(!b||dlBusy)return;const u=curUrl();const ok=u&&AUK.has(u);b.classList.toggle("ok",!!ok);b.innerHTML=ok?"✓":DLSV;
+ b.setAttribute("aria-label",ok?"السورة محفوظة للاستماع بدون إنترنت":"حفظ السورة للاستماع بدون إنترنت")}
+function persist(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+$("#pdl").onclick=async()=>{const u=curUrl();if(!u||!hasC||dlBusy)return;const b=$("#pdl");
+ if(AUK.has(u)){toast("سورة "+D.n[pS-1]+" محفوظة بصوت هذا القارئ وتعمل بدون إنترنت");return}
+ if(!navigator.onLine){toast("اتصل بالإنترنت لحفظ السورة");return}
+ dlBusy=true;b.classList.add("ing");b.textContent="٠٪";persist();
+ try{const r=await fetch(u);if(!r.ok)throw 0;const n=+r.headers.get("content-length")||0,rd=r.body&&r.body.getReader?r.body.getReader():null;let blob;
+  if(rd&&n){const parts=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;b.textContent=ar(Math.floor(got/n*100))+"٪"}blob=new Blob(parts,{type:"audio/mpeg"})}
+  else blob=await r.blob();
+  await (await caches.open(AUD)).put(u,new Response(blob,{headers:{"Content-Type":"audio/mpeg","Content-Length":String(blob.size)}}));
+  AUK.add(u);OBJ[u]=URL.createObjectURL(blob);toast("حُفظت سورة "+D.n[pS-1]+" للاستماع بدون إنترنت")}
+ catch(e){toast("تعذّر حفظ السورة، حاول مرة أخرى")}
+ dlBusy=false;b.classList.remove("ing");dlUI();offUI()};
+const TXT=[...Array.from({length:114},(_,i)=>"tf/16/"+(i+1)+".json"),...Array.from({length:114},(_,i)=>"tf/91/"+(i+1)+".json")];
+async function txtList(){let n=3574;try{n=(await (await fetch("hd/meta.json")).json()).n}catch(e){}return [...TXT,...Array.from({length:Math.ceil(n/100)},(_,i)=>"hd/"+i+".json")]}
+async function offUI(){if(!hasC){$("#off").hidden=true;return}
+ try{const c=await caches.open(DAT),L=await txtList();let have=0;for(const u of L)if(await c.match(u))have++;
+  const done=have===L.length;$("#oDl").hidden=done;$("#oTxt").textContent=done?"التفسير وأحاديث السنوات القادمة محفوظة ✓":"التفسير وأحاديث السنوات القادمة";}catch(e){}
+ const k=AUK.size;$("#oAu").hidden=!k;$("#oAuT").textContent="تلاوات محفوظة: "+ar(k)+(k===1?" سورة":k===2?" سورتان":k<=10?" سور":" سورة")}
+$("#oDl").onclick=async()=>{if(!navigator.onLine){toast("اتصل بالإنترنت للحفظ");return}const b=$("#oDl"),bar=$("#oBar");b.disabled=true;bar.hidden=false;persist();
+ const c=await caches.open(DAT),L=await txtList();let i=0,done=0,fail=0;
+ const work=async()=>{while(i<L.length){const u=L[i++];try{if(!(await c.match(u))){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}catch(e){fail++}done++;bar.firstChild.style.width=(done/L.length*100)+"%";b.textContent=ar(Math.floor(done/L.length*100))+"٪"}};
+ await Promise.all([work(),work(),work(),work(),work(),work()]);b.disabled=false;b.textContent="احفظها";bar.hidden=true;
+ toast(fail?"لم يكتمل الحفظ، اضغط مرة أخرى":"حُفظ التفسير والأحاديث، تعمل الآن بدون إنترنت");offUI()};
+$("#oAuX").onclick=async()=>{if(!confirm("حذف كل التلاوات المحفوظة من هذا الجهاز؟"))return;await caches.delete(AUD);Object.values(OBJ).forEach(u=>URL.revokeObjectURL(u));for(const k in OBJ)delete OBJ[k];AUK=new Set();
+ if(au.dataset.u&&!navigator.onLine){au.pause()}offUI();dlUI();toast("حُذفت التلاوات المحفوظة")};
+$("#share").addEventListener("click",offUI);
+audInit();
 let dip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;$("#inBtn").hidden=false});
 $("#inBtn").onclick=()=>{if(dip){dip.prompt();dip=null;$("#inBtn").hidden=true}};
 if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)$("#inst").hidden=true;
