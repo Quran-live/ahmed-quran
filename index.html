@@ -74,7 +74,7 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 .pg{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;height:100%;display:flex;justify-content:center;color:var(--pink)}
 .pgi{width:100%;max-width:min(100%,calc(var(--ph,70vh) * .66));height:100%;display:flex;flex-direction:column;padding:6px 12px 4px}
 .ph{display:flex;justify-content:space-between;font-size:12px;color:#7a6a3d;height:22px;align-items:center;flex:none;font-family:Tajawal,sans-serif}
-.lns{flex:1;display:flex;flex-direction:column;min-height:0}
+.lns{flex:1;display:flex;flex-direction:column;min-height:0;border:1px solid #d8c697;outline:3px double #e6d7ae;outline-offset:3px;border-radius:4px;padding:2px 8px;margin:4px 6px}
 .ln{flex:1;display:flex;align-items:center;justify-content:space-between;white-space:nowrap;line-height:1}
 .ln.c{justify-content:center;gap:.28em}
 .pgf{text-align:center;font-size:12px;color:#7a6a3d;height:20px;flex:none;font-family:Tajawal,sans-serif}
@@ -118,7 +118,7 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 .daily{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-bottom:26px}
 .dc{background:linear-gradient(160deg,#18382e,#0e241d);border:1px solid var(--gold);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .dch{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.dch b{color:var(--gold2);font-size:18px}.dch span{color:var(--mute);font-size:13px;text-align:end}
-.dct{margin:0;font-size:18px;line-height:2}.dct.hf{font-size:25px;line-height:2.05}
+.dct{margin:0;font-size:18px;line-height:2}#dHadT.clip{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}.more{align-self:flex-start;border:0;background:none;color:var(--gold);font-size:15px;padding:0;min-height:32px}.dct.hf{font-size:25px;line-height:2.05}
 .dc details{border-top:1px solid var(--line);padding-top:8px}.dc summary{cursor:pointer;color:var(--gold);font-size:15px;min-height:36px;display:flex;align-items:center}
 .dc details p{margin:8px 0;line-height:1.95;color:var(--ink)}.dc details ul{margin:6px 0 0;padding-inline-start:20px;color:var(--mute);font-size:15px;line-height:1.9}
 .dca{display:flex;gap:8px;flex-wrap:wrap}.dca button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--gold2);font-size:14px}
@@ -136,7 +136,7 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
     <article class="dc" id="dAyah"><div class="dch"><b>آية اليوم</b><span id="dAyahRef"></span></div><p class="dct hf" id="dAyahT">…</p>
       <details><summary>التفسير الميسر</summary><p id="dAyahTf">…</p></details>
       <div class="dca"><button type="button" id="dAyahGo">افتحها في المصحف</button><button type="button" id="dAyahImg">صورة للنشر</button></div></article>
-    <article class="dc" id="dHad"><div class="dch"><b>حديث اليوم</b><span id="dHadRef"></span></div><p class="dct" id="dHadT">…</p>
+    <article class="dc" id="dHad"><div class="dch"><b>حديث اليوم</b><span id="dHadRef"></span></div><p class="dct clip" id="dHadT">…</p><button class="more" id="dHadMore" type="button" hidden>اقرأ الحديث كاملاً</button>
       <details><summary>الشرح</summary><p id="dHadEx">…</p><ul id="dHadHi"></ul></details>
       <div class="dca"><button type="button" id="dHadImg">صورة للنشر</button></div></article>
   </div>
@@ -180,10 +180,10 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 .btn.p{background:var(--gold);color:#0b1f1a;font-weight:700}
 .qb{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:22px}
 .dial{width:150px;height:150px;border-radius:50%;border:2px solid var(--gold);position:relative;background:radial-gradient(circle,#1d4034,var(--bg2))}
-.dial i{position:absolute;inset:0;transition:transform .2s}
-.dial i::before{content:"";position:absolute;left:50%;top:10px;width:0;height:0;border:10px solid transparent;border-bottom:52px solid var(--gold);transform:translateX(-50%)}
-.dial i::after{content:"🕋";position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:18px}
-.dial em{position:absolute;top:4px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:var(--mute)}
+.dial svg{width:100%;height:100%}#needle{transition:transform .2s}
+
+
+
 .live{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:22px}
 .live a{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
 .live a b{display:block}.live a span{font-size:13px;color:var(--mute)}
@@ -195,7 +195,7 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
   <div class="nxt"><small id="nxN">الصلاة القادمة</small><b id="nxT">—</b><small id="nxR"></small></div>
   <div class="pt2" id="ptimes"></div>
   <div class="loc2"><button class="btn p" id="geo" type="button">حدّد موقعي</button><select id="city" aria-label="المدينة"></select></div>
-  <div class="qb"><div class="dial" aria-hidden="true"><em>ش</em><i id="needle"></i></div>
+  <div class="qb"><div class="dial" aria-hidden="true"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="74" fill="none" stroke="#2b4a3e"/><g fill="#a9b8ae" font-size="11" text-anchor="middle" font-family="Tajawal"><text x="80" y="20">ش</text><text x="80" y="149">ج</text><text x="145" y="84">شر</text><text x="15" y="84">غ</text></g><g id="needle" style="transform-origin:80px 80px"><path d="M80 22 L90 80 L80 74 L70 80 Z" fill="#c9a45c"/><path d="M80 138 L90 80 L80 86 L70 80 Z" fill="#2b4a3e"/><rect x="72" y="8" width="16" height="16" rx="2" fill="#111"/><rect x="72" y="11" width="16" height="3" fill="#c9a45c"/></g><circle cx="80" cy="80" r="5" fill="#e6cf9a"/></svg></div>
     <div><h3 style="margin:0 0 6px;font-size:20px">اتجاه القبلة</h3><p style="margin:0;color:var(--mute)" id="qtx">—</p>
     <button class="btn" id="cmp" type="button" style="margin-top:10px">تشغيل البوصلة</button></div></div>
   <h3 style="margin:26px 0 0;font-size:20px">البث المباشر</h3>
@@ -220,6 +220,7 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 .inst{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--mute);font-size:14px;margin-bottom:22px}
 .dcar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none}
 .dcar::-webkit-scrollbar{display:none}
+.dctl3{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}.dctl3 #dcp{justify-self:start}.dctl3 #dnew{justify-self:end}
 .dnew{background:var(--gold)!important;color:#0b1f1a!important;font-weight:700}
 .dcard.fade{animation:fd .45s ease}@keyframes fd{from{opacity:0;transform:translateY(6px)}}
 .dcard{background:#050c0a;border:1px solid var(--gold);border-radius:18px;padding:clamp(20px,4vw,40px);outline:1px solid var(--line);outline-offset:-9px}
@@ -228,7 +229,7 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 .dctl{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--mute)}
 .dctl button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold2)}
 .dq{display:flex;flex-direction:column;gap:12px}.dqc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.dqc p{margin:0;font-size:19px;line-height:2}.dqc p.hf{font-size:24px}.dqc small{display:block;margin-top:8px;color:var(--gold);font-size:13px}.dqi{margin-top:10px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--gold2);font-size:13px}
-.foot{color:var(--mute);font-size:13px;margin-top:26px;line-height:1.8}
+.foot{color:var(--mute);font-size:13px;margin-top:26px;line-height:1.8}.foot summary{cursor:pointer;color:var(--gold);min-height:40px;display:flex;align-items:center}
 @media(max-width:520px){.shr{grid-template-columns:1fr}.qr{justify-self:center}}
 </style>
 <section id="v-father" class="view"><div class="sec" style="max-width:820px">
@@ -240,10 +241,10 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
   <div class="sg2" role="tablist" style="margin:4px 0 16px"><button id="fs1" type="button" class="on">أدعية له</button><button id="fs2" type="button">من القرآن والسنة</button></div>
   <div id="fp1"><p class="sub">في كل مرة يطلع لك دعاء جديد، وادعُ له قد ما تحب.</p>
   <div class="dcard" id="dcard" aria-live="polite"></div>
-  <div class="dctl"><div style="display:flex;gap:6px"><button id="dcp" type="button">نسخ</button><button id="dimg" type="button">صورة للنشر</button></div><button id="dnew" type="button" class="dnew">دعاء آخر</button></div><p id="dn" style="text-align:center;color:var(--mute);margin:8px 0 0"></p></div>
+  <div class="dctl dctl3"><button id="dcp" type="button">نسخ</button><button id="dimg" type="button">صورة للنشر</button><button id="dnew" type="button" class="dnew">دعاء آخر</button></div><p id="dn" style="text-align:center;color:var(--mute);margin:8px 0 0"></p></div>
   <div id="fp2" hidden><p class="sub">أدعية للميت والوالدين من القرآن الكريم والسنة النبوية، مع مصدر كل دعاء.</p>
   <div class="dq" id="dq"></div></div>
-  <p class="foot">نص المصحف وترتيب صفحاته من مصحف المدينة النبوية بخط مجمع الملك فهد لطباعة المصحف الشريف، وبيانات الكلمات والتوقيتات من Quran.com، والتلاوات من QuranicAudio، والتفسير الميسر وتفسير السعدي، والبحث بالنص الإملائي من مشروع تنزيل، والأذكار من حصن المسلم، والمواقيت بحساب تقويم أم القرى. آخر موضع قراءة والعدّادات تُحفظ في جهازك فقط.</p>
+  <details class="foot"><summary>مصادر المكتبة</summary><p>نص المصحف وترتيب صفحاته من مصحف المدينة النبوية بخط مجمع الملك فهد لطباعة المصحف الشريف، وبيانات الكلمات والتوقيتات من Quran.com، والتلاوات من QuranicAudio، والتفسير الميسر وتفسير السعدي، والبحث بالنص الإملائي من مشروع تنزيل، والأذكار من حصن المسلم، والمواقيت بحساب تقويم أم القرى. آخر موضع قراءة والعدّادات تُحفظ في جهازك فقط.</p></details>
 </div></section>
 
 </main>
@@ -299,7 +300,7 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 .act button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--gold);background:var(--card);color:var(--gold2);font-size:14px}
 .act .p{background:var(--gold);color:#0b1f1a;font-weight:700}
 .tay{font-size:23px;line-height:2;color:var(--gold2);margin:6px 0 14px}.ttx{font-size:17px;line-height:2;margin:0}.tnote{color:var(--mute);font-size:13px;margin:0 0 8px}
-body.night .pager,body.night .cv{background:#0f1613;color:#e8e0cb}body.night .pg{color:#e8e0cb}body.night .ph,body.night .pgf,body.night .cv .m{color:#a9b8ae}body.night .sh{background:linear-gradient(#1b2a24,#14211c);border-color:#8f7440;color:#e6cf9a}body.night .bs,body.night .cv h2,body.night .cv .bsm{color:#e6cf9a}body.night .w.e{color:#c9a45c}body.night .w.sel{background:#4a3f22}body.night .w.now{background:#1f4a38}
+body.night .pager,body.night .cv{background:#0f1613;color:#e8e0cb}body.night .pg{color:#e8e0cb}body.night .lns{border-color:#3d4f45;outline-color:#2c3a33}body.night .ph,body.night .pgf,body.night .cv .m{color:#a9b8ae}body.night .sh{background:linear-gradient(#1b2a24,#14211c);border-color:#8f7440;color:#e6cf9a}body.night .bs,body.night .cv h2,body.night .cv .bsm{color:#e6cf9a}body.night .w.e{color:#c9a45c}body.night .w.sel{background:#4a3f22}body.night .w.now{background:#1f4a38}
 .fopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fopts button{min-height:78px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:Hafs,"Amiri Quran",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.fopts button small{font-family:Tajawal,sans-serif;font-size:13px;color:var(--mute)}.fopts button.on{border-color:var(--gold);background:#1b3a2f}.fnote{color:var(--mute);font-size:14px;line-height:1.8;margin:14px 0 0}
 .toast{position:fixed;bottom:calc(var(--nav) + var(--pl) + 14px);left:50%;transform:translateX(-50%);z-index:50;background:var(--gold);color:#0b1f1a;padding:10px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap}
 .toast.on{opacity:1}
@@ -711,8 +712,9 @@ function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
 $("#dAyahGo").onclick=()=>{if(dAy==null)return;location.hash="#quran";setTimeout(()=>goAyah(dAy),80)};
 $("#dAyahImg").onclick=()=>{if(dAy==null)return;const[s,a]=sa(dAy);shareDua([V(dAy)[0]],"سورة "+D.n[s-1]+"، الآية "+ar(a),"آية")};
 fetch("hd/meta.json").then(r=>r.json()).then(m=>{const k=((dayN%m.n)+m.n)%m.n;return fetch("hd/"+Math.floor(k/100)+".json").then(r=>r.json()).then(c=>c[k%100])}).then(x=>{dHd=x;
- $("#dHadT").textContent=x[0];$("#dHadRef").textContent=x[1]+(x[2]?" · "+x[2]:"");$("#dHadEx").textContent=x[3];
+ $("#dHadT").textContent=x[0];requestAnimationFrame(()=>{const t=$("#dHadT");$("#dHadMore").hidden=t.scrollHeight<=t.clientHeight+4});$("#dHadRef").textContent=x[1]+(x[2]?" · "+x[2]:"");$("#dHadEx").textContent=x[3];
  $("#dHadHi").innerHTML=(x[4]||[]).map(t=>`<li>${esc(t)}</li>`).join("");if(!x[4]||!x[4].length)$("#dHadHi").hidden=true}).catch(()=>{$("#dHadT").textContent="تعذّر تحميل الحديث، تأكد من الاتصال."});
+$("#dHadMore").onclick=()=>{$("#dHadT").classList.remove("clip");$("#dHadMore").hidden=true};
 $("#dHadImg").onclick=()=>{if(dHd)shareDua([dHd[0]],dHd[1]+" · "+dHd[2],"حديث")};
 
 /* ---------- font size for elderly ---------- */
