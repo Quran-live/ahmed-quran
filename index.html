@@ -395,8 +395,9 @@ const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearT
 const norm=s=>s.replace(/[ً-ٰٟۖ-ۭـ]/g,"").replace(/[ٱأإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
 
 /* layout heights */
+const vpW=()=>document.documentElement.clientWidth||innerWidth,vpH=()=>document.documentElement.clientHeight||innerHeight;
 function setH(){const r=document.documentElement;const top=$(".top").offsetHeight,bar=$("#qbar").offsetHeight,nav=$("#nav").offsetHeight,pl=$("#pl").classList.contains("on")?$("#pl").offsetHeight:0;
- const ph=Math.max(320,innerHeight-top-bar-nav-pl)+"px";r.style.setProperty("--pl",pl+"px");
+ const ph=Math.max(320,vpH()-top-bar-nav-pl)+"px";r.style.setProperty("--pl",pl+"px");
  if(r.style.getPropertyValue("--ph")!==ph){r.style.setProperty("--ph",ph);if(D)requestAnimationFrame(()=>{refit();if(mode==="p")goPage(curP,true)})}}
 
 /* routing */
@@ -450,9 +451,9 @@ function fit(el){const lns=el.querySelector(".lns");if(!lns)return;const W=lns.c
  const f=Math.min(20*W/mx*.98,H/n/1.7);lns.style.fontSize=f.toFixed(2)+"px"}
 function refit(){$$(".pg[data-r]").forEach(fit)}
 let two=false;const span=()=>two?2:1;
-function setTwo(){const t=innerWidth>=900&&innerWidth>innerHeight*1.15;if(t!==two){two=t;pager.classList.toggle("two",t);if(D&&mode==="p")requestAnimationFrame(()=>{refit();goPage(curP,true)})}}
+function setTwo(){const w=vpW(),h=vpH(),t=w>=900&&w>h*1.15;if(t!==two){two=t;pager.classList.toggle("two",t)}}
 function pageNow(){return Math.min(604,Math.max(1,Math.round(Math.abs(pager.scrollLeft)/pager.clientWidth)*span()+1))}
-let scT;pager.addEventListener("scroll",()=>{clearTimeout(scT);scT=setTimeout(()=>{const p=pageNow();if(p!==curP){curP=p;st.set("page",p);loc()}},120)},{passive:true});
+let scT,rzLock=0;pager.addEventListener("scroll",()=>{clearTimeout(scT);scT=setTimeout(()=>{if(Date.now()<rzLock)return;const p=pageNow();if(p!==curP){curP=p;st.set("page",p);loc()}},120)},{passive:true});
 function goPage(p,inst){p=Math.min(604,Math.max(1,p));curP=p;st.set("page",p);renderPage(p);
  const ix=Math.floor((p-1)/span());if(two)renderPage(p%2?p+1:p-1);pager.scrollTo({left:-ix*pager.clientWidth*(getComputedStyle(pager).direction==="rtl"?1:-1),behavior:inst?"auto":"smooth"});loc()}
 addEventListener("keydown",e=>{if(mode!=="p"||!$("#v-quran").classList.contains("on")||$("#sheet").classList.contains("on"))return;
@@ -561,7 +562,12 @@ $("#tf16").onclick=()=>{tid=16;st.set("tid",16);showTaf()};$("#tf91").onclick=()
 $("#tClose").onclick=closeTaf;$("#tsheet").addEventListener("click",e=>{if(e.target.id==="tsheet")closeTaf()});
 
 /* ---------- boot ---------- */
-let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{setTwo();setH();refit();if(mode==="p")goPage(curP,true)},150)});
+let rz,lastW=0,lastH=0;
+function relayout(){const w=vpW(),h=vpH();setTwo();setH();refit();if(mode==="p"&&built){goPage(curP,true);const p=curP;renderPage(p);if(two)renderPage(p%2?p+1:p-1)}lastW=w;lastH=h}
+function onRz(){rzLock=Date.now()+1500;clearTimeout(rz);rz=setTimeout(relayout,120)}
+addEventListener("resize",onRz);
+addEventListener("orientationchange",()=>{onRz();[300,700,1200].forEach(t=>setTimeout(()=>{if(vpW()!==lastW||vpH()!==lastH){rzLock=Date.now()+800;relayout()}},t))});
+if(window.ResizeObserver)new ResizeObserver(()=>{if(built&&pager.clientWidth&&Math.abs(pager.scrollLeft)%pager.clientWidth>2)onRz()}).observe(pager);
 fetch("m.json").then(r=>r.json()).then(d=>{D=d;D.v.forEach(s=>CUM.push(CUM[CUM.length-1]+s.length));
  for(let j=1,g=0;j<=30;j++){while(D.v[sa(g)[0]-1][sa(g)[1]-1][2]<j)g++;JZ.push(g)}
  buildPager();setTwo();setH();
