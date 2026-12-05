@@ -266,11 +266,77 @@ body.mhide .w.rng:not(.e):not(.rv){color:transparent!important;background:rgba(2
   <div class="dq" id="dq"></div></div>
   <details class="foot"><summary>مصادر المكتبة</summary><p>نص المصحف وترتيب صفحاته من مصحف المدينة النبوية بخط مجمع الملك فهد لطباعة المصحف الشريف، وبيانات الكلمات والتوقيتات من Quran.com، والتلاوات من QuranicAudio، والتفسير الميسر وتفسير السعدي، والبحث بالنص الإملائي من مشروع تنزيل، والأذكار من حصن المسلم، والمواقيت بحساب تقويم أم القرى. آخر موضع قراءة والعدّادات تُحفظ في جهازك فقط.</p></details>
 </div></section>
+<style>
+.khc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.khc h3{margin:0 0 6px;font-size:19px;color:var(--gold2)}
+.khd{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.khd button{min-height:44px;min-width:64px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:15px}
+.khd button.on{background:var(--gold);border-color:var(--gold);color:#0b1f1a;font-weight:700}
+.khr{display:flex;align-items:center;gap:10px;margin:8px 0 14px;color:var(--mute);font-size:15px}
+.khr input{width:96px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:16px;text-align:center}
+.khb{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.khb button{flex:1 1 150px;min-height:48px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold2);font-size:15px;padding:0 16px}
+.khb button.pri{background:var(--gold);color:#0b1f1a;font-weight:700}
+.khb button.lt{flex:0 0 auto;border-color:var(--line);color:var(--mute)}
+.kbar{height:12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin:10px 0 6px}
+.kbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px;transition:width .5s}
+.kst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kst div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.kst b{display:block;font-size:20px;color:var(--gold2)}.kst small{color:var(--mute);font-size:12.5px}
+.kwd{border:1px solid var(--gold);border-radius:16px;padding:16px;background:#0e241d}
+.kwd .k1{color:var(--mute);font-size:14px}.kwd .k2{font-size:20px;margin:6px 0 2px;line-height:1.6}.kwd .k3{color:var(--gold2);font-size:14.5px}
+.kmsg{margin-top:10px;font-size:14.5px;color:var(--mute)}.kmsg.ok{color:#9fd4a9}.kmsg.lag{color:#e9b872}
+.kdone{text-align:center}.kdone p{line-height:2}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.calh button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--gold2);font-size:20px}
+.calh div{text-align:center}.calh b{display:block;font-size:20px;color:var(--gold2)}.calh small{color:var(--mute);font-size:13.5px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cg .wd{text-align:center;color:var(--mute);font-size:12px;padding:4px 0}
+.cg button{position:relative;aspect-ratio:1/1.05;min-height:44px;border-radius:10px;border:1px solid transparent;background:var(--bg2);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0}
+.cg button b{font-size:17px;font-weight:600;line-height:1}.cg button small{font-size:10.5px;color:var(--mute);line-height:1}
+.cg button.wh{background:#173a2f}
+.cg button.ev{border-color:rgba(201,164,92,.55)}
+.cg button.ev::after{content:"";position:absolute;top:5px;inset-inline-start:5px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.cg button.td{background:var(--gold);color:#0b1f1a}.cg button.td small{color:#0b1f1a}
+.cg button.sel{outline:2px solid var(--gold2);outline-offset:1px}
+.cdet{margin-top:12px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;font-size:15px;line-height:1.8}
+.cdet b{color:var(--gold2)}
+.clg{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;color:var(--mute);font-size:12.5px}
+.clg span{display:inline-flex;align-items:center;gap:6px}.clg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.cnx{background:linear-gradient(160deg,#18382e,#0e241d);border:1px solid var(--gold);border-radius:18px;padding:16px 18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cnx b{font-size:19px;color:var(--gold2)}.cnx small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}.cnx .cn{font-size:30px;font-weight:700;color:var(--gold2);text-align:center;line-height:1}.cnx .cn small{font-size:12px;font-weight:400}
+.cev{list-style:none;margin:14px 0 0;padding:0}
+.cev li{display:flex;justify-content:space-between;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.cev li span{color:var(--mute);font-size:13.5px;white-space:nowrap;text-align:end}
+.cev li.past{opacity:.55}
+</style>
+<section id="v-khatma" class="view"><div class="sec" style="max-width:760px">
+  <h2>ختمتي</h2>
+  <p class="sub">حدد المدة اللي تبي تختم فيها، ونقسّم لك القرآن وردًا يوميًا ونتابع معك.</p>
+  <div id="khBox"></div>
+</div></section>
+<section id="v-cal" class="view"><div class="sec" style="max-width:760px">
+  <h2>التقويم</h2>
+  <p class="sub">التقويم الهجري مع الميلادي، والمناسبات الإسلامية وأيام الصيام المستحبة.</p>
+  <div id="cNext"></div>
+  <div class="cal">
+    <div class="calh"><button type="button" id="cPrev" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div><b id="cTitle"></b><small id="cSub"></small></div><button type="button" id="cNextM" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+    <div class="cg" id="cGrid"></div>
+    <div class="clg"><span><i style="background:var(--gold)"></i>اليوم</span><span><i style="border:1.5px solid var(--gold)"></i>مناسبة</span><span><i style="background:#173a2f"></i>الأيام البيض</span></div>
+    <div class="cdet" id="cDet"></div>
+  </div>
+  <h3 style="margin:22px 0 0;font-size:19px">مناسبات الشهر</h3>
+  <ul class="cev" id="cEv"></ul>
+  <p class="sub" style="margin-top:14px;font-size:13.5px">التواريخ حسب تقويم أم القرى، وقد تختلف المناسبات بيوم حسب رؤية الهلال. ويُستحب صيام الاثنين والخميس من كل أسبوع.</p>
+</div></section>
+
 
 </main>
 
 <style>
-.nav{position:fixed;bottom:0;inset-inline:0;z-index:30;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr)}
+.nav{position:fixed;bottom:0;inset-inline:0;z-index:30;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,1fr)}
+@media(max-width:520px){.nav a{font-size:10.5px}.nav svg{width:22px;height:22px}}
 .nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);text-decoration:none;font-size:12px;white-space:nowrap}
 .nav svg{width:24px;height:24px}
 .nav a[aria-current=true]{color:var(--gold2)}
@@ -297,6 +363,8 @@ body.mhide .w.rng:not(.e):not(.rv){color:transparent!important;background:rgba(2
   <a href="#adhkar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>الأذكار</a>
   <a href="#tasbeeh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="5" r="2"/><circle cx="6.5" cy="9" r="2"/><circle cx="17.5" cy="9" r="2"/><circle cx="8" cy="15.5" r="2"/><circle cx="16" cy="15.5" r="2"/><path d="M12 17.5V22"/></svg>المسبحة</a>
   <a href="#prayer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 21V11a8 8 0 0 1 16 0v10z"/><path d="M12 3v-1M9 21v-5a3 3 0 0 1 6 0v5"/></svg>الصلاة</a>
+  <a href="#khatma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M9 12.5l2 2 4-4.5"/></svg>ختمتي</a>
+  <a href="#cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M14.5 13.2a2.6 2.6 0 1 0 0 4.3 3 3 0 0 1 0-4.3z"/></svg>التقويم</a>
   <a href="#father"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M7 21v-6l-2-4 2-6 3 5v11M17 21v-6l2-4-2-6-3 5v11"/></svg>ادعُ له</a>
 </nav>
 
@@ -444,11 +512,11 @@ function setH(){const r=document.documentElement;const top=$(".top").offsetHeigh
  r.style.setProperty("--pl",pl+"px");const c=(top+bar+nav+pl)+"px";if(r.style.getPropertyValue("--chrome")!==c)r.style.setProperty("--chrome",c);if(D)fixPH()}
 
 /* routing */
-const VIEWS=["quran","adhkar","tasbeeh","prayer","father"];
+const VIEWS=["quran","adhkar","tasbeeh","prayer","father","khatma","cal"];
 function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h="quran";
  VIEWS.forEach(v=>$("#v-"+v).classList.toggle("on",v===h));
  $$("#nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+h));
- if(h==="prayer")prayerInit();if(h!=="quran")scrollTo(0,0);else{setH();if(D&&mode==="p")goPage(curP,true)}}
+ if(h==="prayer")prayerInit();if(h==="khatma")khRender();if(h==="cal")calRender();if(h!=="quran")scrollTo(0,0);else{setH();if(D&&mode==="p")goPage(curP,true)}}
 addEventListener("hashchange",route);
 
 
@@ -877,6 +945,98 @@ $("#fopts").addEventListener("click",e=>{const b=e.target.closest("button");if(!
 /* ---------- night mode ---------- */
 const setNight=on=>{document.body.classList.toggle("night",on);st.set("night",on?1:0);$("#night").setAttribute("aria-pressed",on)};
 $("#night").onclick=()=>setNight(!document.body.classList.contains("night"));setNight(!!st.get("night",0));
+
+
+/* ---------- khatma ---------- */
+const KDAYS=[3,7,10,15,30,60];let kSel=st.get("kpick",30),kConfirm=0;
+const kToday=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const kPageInfo=p=>{const g=D.p[p-1][0][1][0][0],[s]=sa(g);return{s:D.n[s-1],j:V(g)[2]}};
+function khRender(){const box=$("#khBox");if(!box)return;if(!D){box.innerHTML=`<p class="sub">جارٍ التحميل…</p>`;setTimeout(khRender,500);return}
+ const k=st.get("kh",null),n=st.get("khn",0);
+ if(!k){box.innerHTML=`<div class="khc"><h3>ابدأ ختمة جديدة</h3><p class="sub" style="margin:0">أختم القرآن خلال:</p>
+  <div class="khd" id="kDays">${KDAYS.map(d=>`<button type="button" data-d="${d}" class="${d===kSel?"on":""}">${ar(d)} ${d<=10?"أيام":"يومًا"}</button>`).join("")}</div>
+  <div class="khr">أبدأ من صفحة <input id="kStart" type="number" inputmode="numeric" min="1" max="604" value="1"></div>
+  <p class="kmsg" id="kHint"></p>
+  <div class="khb"><button type="button" class="pri" id="kGo">ابدأ الختمة</button></div></div>
+  ${n?`<p class="sub" style="text-align:center">أتممت ${ar(n)} ${n===1?"ختمة":n===2?"ختمتين":n<=10?"ختمات":"ختمة"} بفضل الله.</p>`:""}`;
+  const hint=()=>{let sp=Math.min(604,Math.max(1,+$("#kStart").value||1));const per=Math.ceil((605-sp)/kSel);$("#kHint").textContent=`وردك اليومي تقريبًا ${ar(per)} ${per===1?"صفحة":per===2?"صفحتين":per<=10?"صفحات":"صفحة"}${per>=20?` (حوالي ${ar(Math.round(per/20*10)/10).replace(".","٫")} جزء)`:""}.`};hint();
+  $("#kDays").onclick=e=>{const b=e.target.closest("button");if(!b)return;kSel=+b.dataset.d;st.set("kpick",kSel);$$("#kDays button").forEach(x=>x.classList.toggle("on",x===b));hint()};
+  $("#kStart").oninput=hint;
+  $("#kGo").onclick=()=>{const sp=Math.min(604,Math.max(1,+$("#kStart").value||1));st.set("kh",{s:kToday(),d:kSel,b:sp-1,u:sp-1});khRender()};
+  return}
+ const total=604-k.b,done=k.u-k.b,pct=Math.round(done/total*100),el=Math.round((kToday()-k.s)/864e5),day=el+1;
+ if(k.u>=604){box.innerHTML=`<div class="khc kdone"><h3>مبارك، أتممت الختمة</h3><p>صدق الله العظيم. اللهم ارحمنا بالقرآن، واجعله لنا إمامًا ونورًا وهدى ورحمة، وذكّرنا منه ما نُسّينا، وعلّمنا منه ما جهلنا، وارزقنا تلاوته آناء الليل وأطراف النهار.</p><p style="color:var(--gold2)">ولا تنسَ صاحب هذه المكتبة أحمد بن عثمان من دعائك.</p>
+  <div class="khb"><button type="button" class="pri" id="kNew">ابدأ ختمة جديدة</button></div></div>`;
+  $("#kNew").onclick=()=>{st.set("kh",null);khRender()};return}
+ const left=Math.max(1,k.d-el),per=Math.ceil((604-k.u)/left),a=k.u+1,b=Math.min(604,k.u+per),A=kPageInfo(a),B=kPageInfo(b);
+ const exp=k.b+Math.min(total,Math.round(total*el/k.d)),diff=k.u-exp;
+ let msg=el>=k.d?`انتهت المدة اللي حددتها، وباقي لك ${ar(604-k.u)} صفحة. كمّلها على راحتك.`:diff>=0?(diff>0?`ما شاء الله، أنت متقدّم على خطتك.`:`أنت ماشي على خطتك، الله يعينك.`):`متأخر ${ar(-diff)} صفحة عن خطتك، وزّعناها على الأيام الباقية.`;
+ const cls=el>=k.d||diff<0?"lag":"ok";
+ box.innerHTML=`<div class="khc"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3>ختمة في ${ar(k.d)} ${k.d<=10?"أيام":"يومًا"}</h3><span style="color:var(--mute);font-size:14px">اليوم ${ar(Math.min(day,k.d))} من ${ar(k.d)}</span></div>
+  <div class="kbar"><i style="width:${pct}%"></i></div><div style="display:flex;justify-content:space-between;color:var(--mute);font-size:13.5px"><span>${ar(pct)}٪</span><span>${ar(done)} من ${ar(total)} صفحة</span></div>
+  <div class="kst"><div><b>${ar(604-k.u)}</b><small>صفحة باقية</small></div><div><b>${ar(left)}</b><small>${left===1?"يوم باقٍ":left<=10?"أيام باقية":"يومًا باقيًا"}</small></div><div><b>${ar(per)}</b><small>صفحة يوميًا</small></div></div></div>
+  <div class="kwd"><div class="k1">ورد اليوم</div><div class="k2">من صفحة ${ar(a)} إلى صفحة ${ar(b)}</div><div class="k3">${A.s===B.s?`سورة ${A.s}`:`من سورة ${A.s} إلى سورة ${B.s}`} · ${A.j===B.j?`الجزء ${ar(A.j)}`:`الجزء ${ar(A.j)} إلى ${ar(B.j)}`}</div>
+  <p class="kmsg ${cls}">${msg}</p>
+  <div class="khb"><button type="button" class="pri" id="kRead">اقرأ ورد اليوم</button><button type="button" id="kDone">أتممت ورد اليوم</button></div>
+  ${curP>a&&curP<=604&&curP!==b?`<div class="khb"><button type="button" id="kSync">قرأت إلى صفحة ${ar(curP)}</button></div>`:""}</div>
+  <div class="khb" style="justify-content:center;margin-top:18px"><button type="button" class="lt" id="kStop">${kConfirm?"اضغط مرة ثانية للتأكيد":"إلغاء الختمة"}</button></div>`;
+ $("#kRead").onclick=()=>{location.hash="quran";setTimeout(()=>{if(mode!=="p")setMode("p",D.p[a-1][0][1][0][0]);goPage(a,true)},60)};
+ $("#kDone").onclick=()=>{k.u=b;st.set("kh",k);if(b>=604)st.set("khn",st.get("khn",0)+1);toast(b>=604?"أتممت الختمة، تقبّل الله":"تقبّل الله منك");khRender()};
+ const sy=$("#kSync");if(sy)sy.onclick=()=>{k.u=Math.min(604,curP);st.set("kh",k);if(k.u>=604)st.set("khn",st.get("khn",0)+1);khRender()};
+ $("#kStop").onclick=()=>{if(!kConfirm){kConfirm=1;khRender();setTimeout(()=>{kConfirm=0},4000);return}kConfirm=0;st.set("kh",null);khRender()};
+}
+/* ---------- calendar ---------- */
+const HM=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+const GM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const WD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+let HF=null;try{HF=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"})}catch(e){}
+const hp=d=>{const o={};HF.formatToParts(d).forEach(p=>{if(p.type==="day"||p.type==="month"||p.type==="year")o[p.type]=parseInt(p.value,10)});return{y:o.year,m:o.month,d:o.day}};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);x.setHours(12,0,0,0);return x};
+function hEvents(h,g,last){const E=[],m=h.m,d=h.d;
+ if(m===1&&d===1)E.push(["رأس السنة الهجرية",0]);
+ if(m===1&&d===9)E.push(["تاسوعاء، يُستحب صيامه مع عاشوراء",1]);
+ if(m===1&&d===10)E.push(["يوم عاشوراء، صيامه يكفّر السنة الماضية",1]);
+ if(m===9&&d===1)E.push(["أول أيام شهر رمضان",1]);
+ if(m===9&&d===21)E.push(["بداية العشر الأواخر من رمضان",1]);
+ if(m===10&&d===1)E.push(["عيد الفطر المبارك",1]);
+ if(m===10&&d===2)E.push(["يبدأ صيام الست من شوال",0]);
+ if(m===12&&d===1)E.push(["بداية عشر ذي الحجة",1]);
+ if(m===12&&d===8)E.push(["يوم التروية",0]);
+ if(m===12&&d===9)E.push(["يوم عرفة، صيامه يكفّر سنتين",1]);
+ if(m===12&&d===10)E.push(["عيد الأضحى المبارك",1]);
+ if(m===12&&d>=11&&d<=13)E.push(["من أيام التشريق، لا يُصام",0]);
+ if(g.getMonth()===1&&g.getDate()===22)E.push(["يوم التأسيس",0]);
+ if(g.getMonth()===8&&g.getDate()===23)E.push(["اليوم الوطني",0]);
+ return E}
+let cBase=null,cSel=null;
+function hMonth(anchor){let a=new Date(anchor);a.setHours(12,0,0,0);let h=hp(a);let first=addD(a,1-h.d);while(hp(first).d!==1)first=addD(first,hp(first).d>15?1:-1);const days=[];let x=first;const m0=hp(first).m;while(hp(x).m===m0){days.push(x);x=addD(x,1)}return days}
+function calRender(){if(!HF){$("#cGrid").innerHTML=`<p class="sub">متصفحك لا يدعم التقويم الهجري.</p>`;return}
+ if(!cBase)cBase=new Date();const days=hMonth(cBase),h0=hp(days[0]),today=new Date(),tk=today.toDateString();
+ const g0=days[0],g1=days[days.length-1];
+ $("#cTitle").textContent=HM[h0.m-1]+" "+ar(h0.y)+"هـ";
+ $("#cSub").textContent=(g0.getMonth()===g1.getMonth()?GM[g0.getMonth()]:GM[g0.getMonth()]+" و"+GM[g1.getMonth()])+" "+ar(g1.getFullYear())+"م · "+ar(days.length)+" يومًا";
+ let html=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"].map(w=>`<div class="wd">${w}</div>`).join("");
+ for(let i=0;i<g0.getDay();i++)html+=`<div></div>`;
+ const evs=[];
+ days.forEach((g,i)=>{const h=hp(g),E=hEvents(h,g),wh=h.d>=13&&h.d<=15;E.forEach(e=>evs.push([g,h,e[0]]));
+  html+=`<button type="button" data-i="${i}" class="${g.toDateString()===tk?"td ":""}${E.length?"ev ":""}${wh?"wh ":""}${cSel&&cSel.toDateString()===g.toDateString()?"sel":""}"><b>${ar(h.d)}</b><small>${ar(g.getDate())}</small></button>`});
+ const G=$("#cGrid");G.innerHTML=html;
+ G.onclick=e=>{const b=e.target.closest("button");if(!b)return;cSel=days[+b.dataset.i];calRender()};
+ const sel=cSel&&days.find(g=>g.toDateString()===cSel.toDateString())||days.find(g=>g.toDateString()===tk)||null;
+ if(sel){const h=hp(sel),E=hEvents(h,sel),wh=h.d>=13&&h.d<=15,dw=sel.getDay();const notes=E.map(e=>e[0]);if(wh)notes.push("من الأيام البيض، يُستحب صيامها");if((dw===1||dw===4)&&!(h.m===12&&h.d>=10&&h.d<=13)&&!(h.m===10&&h.d===1))notes.push("يُستحب صيام الاثنين والخميس");
+  $("#cDet").innerHTML=`<b>${WD[dw]} ${ar(h.d)} ${HM[h.m-1]} ${ar(h.y)}هـ</b><br>الموافق ${ar(sel.getDate())} ${GM[sel.getMonth()]} ${ar(sel.getFullYear())}م${notes.length?"<br>"+notes.join("<br>"):""}`}
+ else $("#cDet").innerHTML=`<span style="color:var(--mute)">اضغط على أي يوم لعرض تفاصيله.</span>`;
+ const wl=days.filter(g=>{const d=hp(g).d;return d>=13&&d<=15});
+ let li=evs.map(([g,h,t])=>`<li class="${g<addD(today,-1)?"past":""}"><div>${t}</div><span>${ar(h.d)} ${HM[h.m-1]}<br>${ar(g.getDate())} ${GM[g.getMonth()]}</span></li>`);
+ if(wl.length)li.push(`<li class="${wl[wl.length-1]<addD(today,-1)?"past":""}"><div>الأيام البيض، يُستحب صيامها</div><span>١٣ إلى ١٥ ${HM[h0.m-1]}<br>${ar(wl[0].getDate())} إلى ${ar(wl[wl.length-1].getDate())} ${GM[wl[wl.length-1].getMonth()]}</span></li>`);
+ $("#cEv").innerHTML=li.join("");
+ // next big occasion
+ const BIG=[[9,1,"رمضان"],[10,1,"عيد الفطر"],[12,9,"يوم عرفة"],[12,10,"عيد الأضحى"],[1,1,"رأس السنة الهجرية"],[1,10,"عاشوراء"]];
+ let nx=null;for(let i=0;i<400&&!nx;i++){const g=addD(today,i),h=hp(g);const f=BIG.find(b=>b[0]===h.m&&b[1]===h.d);if(f)nx=[f[2],i,g,h]}
+ $("#cNext").innerHTML=nx?`<div class="cnx"><div><b>${nx[1]===0?"اليوم":"باقي على"} ${nx[0]}</b><small>${ar(nx[3].d)} ${HM[nx[3].m-1]} ${ar(nx[3].y)}هـ · ${ar(nx[2].getDate())} ${GM[nx[2].getMonth()]} ${ar(nx[2].getFullYear())}م</small></div>${nx[1]?`<div class="cn">${ar(nx[1])}<small>${nx[1]===1?"يوم":nx[1]===2?"يومان":nx[1]<=10?"أيام":"يومًا"}</small></div>`:""}</div>`:"";
+}
+$("#cPrev").onclick=()=>{const d=hMonth(cBase||new Date());cBase=addD(d[0],-1);cSel=null;calRender()};
+$("#cNextM").onclick=()=>{const d=hMonth(cBase||new Date());cBase=addD(d[d.length-1],1);cSel=null;calRender()};
 
 }
 </script>
