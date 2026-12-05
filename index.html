@@ -48,7 +48,7 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 </style>
 <header class="top">
   <div class="ttl">مكتبة الوالد أحمد بن عثمان آل عساف الغامدي<small>رحمه الله</small></div>
-  <button class="ib" id="share" type="button" aria-label="انسخ رابط المكتبة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+  <button class="ib" id="share" type="button" aria-label="شارك المكتبة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
 </header>
 
 <style>
@@ -58,6 +58,9 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
 .seg button{min-height:38px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--mute);font-size:14px}
 .seg button.on{background:var(--gold);color:#0b1f1a;font-weight:700}
+.lsn{flex:none;min-height:40px;display:inline-flex;align-items:center;gap:4px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--gold);background:var(--card);color:var(--gold2);font-size:14px;font-weight:700}.lsn svg{width:18px;height:18px}
+.hint{position:fixed;inset-inline:12px;bottom:calc(var(--nav) + var(--pl) + 12px);z-index:26;display:flex;gap:10px;align-items:center;background:var(--gold);color:#0b1f1a;border-radius:16px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:560px;margin:0 auto}.hint button{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.12);color:inherit}
+@media(max-width:400px){.lsn{padding:0 10px 0 8px}.seg button{padding:0 10px}}
 .fsz{display:none;gap:2px}.cont .fsz{display:flex}
 .fsz button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--gold2)}
 /* pages */
@@ -93,6 +96,7 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
   <div class="bar" id="qbar">
     <button class="ib" id="openIdx" type="button" aria-label="الفهرس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
     <button class="loc" id="loc" type="button"><b id="locA">المصحف</b><span id="locB">جارٍ التحميل…</span></button>
+    <button class="lsn" id="lsn" type="button" aria-label="استمع للتلاوة"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>استمع</span></button>
     <div class="fsz"><button type="button" id="fm" aria-label="تصغير الخط">أ−</button><button type="button" id="fp" aria-label="تكبير الخط">أ+</button></div>
     <div class="seg" role="group" aria-label="طريقة العرض"><button type="button" id="mP">صفحات</button><button type="button" id="mC">متصل</button></div>
   </div>
@@ -210,18 +214,14 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
     <h2>صدقة جارية عن الوالد</h2>
     <p>أحمد بن عثمان آل عساف الغامدي، رحمه الله، توفي سنة ١٤٤٨هـ. هذه المكتبة صدقة جارية عنه: اقرأ فيها كتاب الله، واستمع، واذكر الله، وادعُ له بالرحمة والمغفرة.</p>
     <div class="vis" id="vis" hidden></div>
+    <button class="btn" id="openShare" type="button" style="margin-top:12px">شارك المكتبة</button>
   </div>
-  <div class="shr">
-    <div><p class="hd">قال رسول الله ﷺ: «من دلّ على خير فله مثل أجر فاعله» رواه مسلم. انشر المكتبة، ولك ولوالدنا الأجر بإذن الله.</p>
-    <div class="sbtn" id="sbtn"></div></div>
-    <div class="qr"><img src="qr.png" alt="رمز QR لرابط المكتبة" width="300" height="300"><a href="qr.png" download="مكتبة-الوالد-QR.png">حفظ الرمز</a></div>
-  </div>
-  <div class="inst" id="inst">أضف المكتبة لشاشة جوالك الرئيسية لتفتحها مثل التطبيق: في الآيفون اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية»، وفي الأندرويد افتح قائمة المتصفح ثم «إضافة إلى الشاشة الرئيسية». <button class="btn p" id="inBtn" type="button" hidden style="margin-top:8px">أضفها الآن</button></div>
-  <h2>أدعية للوالد</h2><p class="sub">ثلاثون دعاءً، ادعُ له بواحد كل يوم، وبعدها أدعية من القرآن والسنة بمصادرها.</p>
+  <div class="sg2" role="tablist" style="margin:4px 0 16px"><button id="fs1" type="button" class="on">أدعية للوالد</button><button id="fs2" type="button">من القرآن والسنة</button></div>
+  <div id="fp1"><p class="sub">ثلاثون دعاءً، ادعُ له بواحد كل يوم أو بها كلها.</p>
   <div class="dcar" id="dcar" tabindex="0" aria-label="الأدعية"></div>
-  <div class="dctl"><button id="dp" type="button">السابق</button><span id="dn"></span><button id="dnx" type="button">التالي</button></div>
-  <h2 style="margin-top:30px">من القرآن والسنة</h2><p class="sub">أدعية للميت والوالدين وردت في القرآن الكريم والسنة النبوية.</p>
-  <div class="dq" id="dq"></div>
+  <div class="dctl"><button id="dp" type="button">السابق</button><span id="dn"></span><button id="dnx" type="button">التالي</button></div></div>
+  <div id="fp2" hidden><p class="sub">أدعية للميت والوالدين من القرآن الكريم والسنة النبوية، مع مصدر كل دعاء.</p>
+  <div class="dq" id="dq"></div></div>
   <p class="foot">نص المصحف وترتيب صفحاته من مصحف المدينة النبوية بخط مجمع الملك فهد لطباعة المصحف الشريف، وبيانات الكلمات والتوقيتات من Quran.com، والتلاوات من QuranicAudio، والتفسير الميسر وتفسير السعدي، والبحث بالنص الإملائي من مشروع تنزيل، والأذكار من حصن المسلم، والمواقيت بحساب تقويم أم القرى. آخر موضع قراءة والعدّادات تُحفظ في جهازك فقط.</p>
 </div></section>
 
@@ -291,6 +291,17 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
   <div class="shd"><h3 id="tTitle">التفسير</h3><div class="sg2" role="group" style="margin:0"><button id="tf16" type="button" class="on">الميسر</button><button id="tf91" type="button">السعدي</button></div><button class="ib" id="tClose" type="button" aria-label="إغلاق">✕</button></div>
   <div class="sbody" id="tBody" style="padding:4px 16px 24px"></div>
 </div></div>
+<div class="sheet" id="ssheet" role="dialog" aria-modal="true" aria-label="شارك المكتبة"><div class="sbox" style="top:auto;max-height:92vh">
+  <div class="shd"><h3>شارك المكتبة</h3><button class="ib" id="sClose" type="button" aria-label="إغلاق">✕</button></div>
+  <div class="sbody" style="padding:0 16px calc(20px + env(safe-area-inset-bottom))">
+  <div class="shr" style="border:0;background:none;padding:0">
+    <div><p class="hd">قال رسول الله ﷺ: «من دلّ على خير فله مثل أجر فاعله» رواه مسلم. انشر المكتبة، ولك ولوالدنا الأجر بإذن الله.</p>
+    <div class="sbtn" id="sbtn"></div></div>
+    <div class="qr"><img src="qr.png" alt="رمز QR لرابط المكتبة" width="300" height="300"><a href="qr.png" download="مكتبة-الوالد-QR.png">حفظ الرمز</a></div>
+  </div>
+  <div class="inst" id="inst">أضف المكتبة لشاشة جوالك الرئيسية لتفتحها مثل التطبيق: في الآيفون اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية»، وفي الأندرويد افتح قائمة المتصفح ثم «إضافة إلى الشاشة الرئيسية». <button class="btn p" id="inBtn" type="button" hidden style="margin-top:8px">أضفها الآن</button></div>
+  </div></div></div>
+<div class="hint" id="hint" hidden><span>اضغط على أي آية لتسمعها بصوت القارئ أو تقرأ تفسيرها، أو اضغط «استمع» فوق.</span><button type="button" id="hX" aria-label="إغلاق">✕</button></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -366,7 +377,7 @@ function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h="quran";
  if(h==="prayer")prayerInit();if(h!=="quran")scrollTo(0,0);else{setH();if(D&&mode==="p")goPage(curP,true)}}
 addEventListener("hashchange",route);
 
-$("#share").onclick=async()=>{const u=SITE;try{await navigator.clipboard.writeText(u);toast("تم نسخ رابط المكتبة")}catch(e){toast(u)}};
+
 
 /* data */
 let D=null,CUM=[0],JZ=[],mode=st.get("mode","p"),curP=st.get("page",1),curS=st.get("cs",1),fs=st.get("fs",26);
@@ -611,6 +622,21 @@ const DQ=[
  [0,"السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَلَاحِقُونَ، أَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ","رواه مسلم من حديث بريدة رضي الله عنه، يقال عند زيارة القبور"]
 ];
 $("#dq").innerHTML=DQ.map(d=>`<div class="dqc"><p${d[0]?' class="hf"':""}>${d[0]?"﴿"+esc(d[1])+"﴾":"«"+esc(d[1])+"»"}</p><small>${esc(d[2])}</small></div>`).join("");
+
+/* ---------- father tab panels, share sheet, listen, hint ---------- */
+const fsw=n=>{$("#fs1").classList.toggle("on",n===1);$("#fs2").classList.toggle("on",n===2);$("#fp1").hidden=n!==1;$("#fp2").hidden=n!==2};
+$("#fs1").onclick=()=>fsw(1);$("#fs2").onclick=()=>fsw(2);
+const openShare=()=>$("#ssheet").classList.add("on"),closeShare=()=>$("#ssheet").classList.remove("on");
+$("#share").onclick=openShare;$("#openShare").onclick=openShare;$("#sClose").onclick=closeShare;
+$("#ssheet").addEventListener("click",e=>{if(e.target.id==="ssheet")closeShare()});
+$("#lsn").onclick=()=>{if(!D)return;hideHint();if(au.dataset.u&&!au.paused){au.pause();return}
+ if(au.dataset.u&&au.paused&&pS){const g0=mode==="p"?D.p[curP-1][0][1][0][0]:gOf(curS,1);const[s0]=sa(g0);if(s0===pS){au.play().catch(()=>{});return}}
+ const g=mode==="p"?D.p[curP-1][0][1][0][0]:gOf(curS,1);const[s,a]=sa(g);play(s,a)};
+const lsnUI=()=>{const on=au.dataset.u&&!au.paused;$("#lsn").innerHTML=on?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><span>إيقاف</span>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>استمع</span>'};
+au.addEventListener("play",lsnUI);au.addEventListener("pause",lsnUI);
+function hideHint(){$("#hint").hidden=true;st.set("hint",1)}
+$("#hX").onclick=hideHint;document.addEventListener("click",e=>{if(e.target.closest(".w"))hideHint()});
+if(!st.get("hint",0))setTimeout(()=>{if($("#v-quran").classList.contains("on"))$("#hint").hidden=false},1500);
 
 }
 </script>
