@@ -38,8 +38,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 
 <style>
 .top{position:fixed;top:0;inset-inline:0;height:var(--top);z-index:20;display:flex;align-items:center;gap:8px;padding:0 max(3vw,12px);padding-top:env(safe-area-inset-top);background:var(--bg);border-bottom:1px solid var(--line)}
-.top .ttl{flex:1;font-size:14px;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top .ttl small{color:var(--mute);font-size:12px;margin-inline-start:6px}
+.top .ttl{flex:1;font-size:clamp(12.5px,3.5vw,15px);line-height:1.35;color:var(--gold2)}
+.top .ttl small{color:var(--mute);font-size:.85em;margin-inline-start:4px;white-space:nowrap}
 .ib{min-width:44px;height:44px;border:0;background:none;color:var(--gold2);display:inline-grid;place-items:center;border-radius:12px;padding:0 8px}
 .ib:hover{background:var(--card)}
 .ib svg{width:22px;height:22px}
@@ -190,8 +190,8 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 .shr .hd{margin:0 0 10px;color:var(--mute);font-size:15px;line-height:1.8}
 .sbtn{display:flex;flex-wrap:wrap;gap:8px}
 .sbtn a,.sbtn button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold2);text-decoration:none;display:inline-flex;align-items:center;font-size:15px}
-.qr{width:132px;background:#fff;border-radius:12px;padding:8px}
-.qr img{width:100%;display:block}
+.qr{width:180px;background:#fff;border-radius:12px;padding:8px}
+.qr img{width:100%;height:auto;aspect-ratio:1;display:block}
 .qr a{display:block;text-align:center;font-size:12px;color:#0b1f1a;margin-top:2px}
 .inst{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--mute);font-size:14px;margin-bottom:22px}
 .dcar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none}
@@ -201,6 +201,7 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 .dcard hr{border:0;margin:16px auto;width:110px;height:1px;background:var(--gold);opacity:.6}
 .dctl{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--mute)}
 .dctl button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold2)}
+.dq{display:flex;flex-direction:column;gap:12px}.dqc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.dqc p{margin:0;font-size:19px;line-height:2}.dqc p.hf{font-size:24px}.dqc small{display:block;margin-top:8px;color:var(--gold);font-size:13px}
 .foot{color:var(--mute);font-size:13px;margin-top:26px;line-height:1.8}
 @media(max-width:520px){.shr{grid-template-columns:1fr}.qr{justify-self:center}}
 </style>
@@ -216,9 +217,11 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
     <div class="qr"><img src="qr.png" alt="رمز QR لرابط المكتبة" width="300" height="300"><a href="qr.png" download="مكتبة-الوالد-QR.png">حفظ الرمز</a></div>
   </div>
   <div class="inst" id="inst">أضف المكتبة لشاشة جوالك الرئيسية لتفتحها مثل التطبيق: في الآيفون اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية»، وفي الأندرويد افتح قائمة المتصفح ثم «إضافة إلى الشاشة الرئيسية». <button class="btn p" id="inBtn" type="button" hidden style="margin-top:8px">أضفها الآن</button></div>
-  <h2>أدعية للوالد</h2><p class="sub">ثلاثون دعاءً، ادعُ له بواحد كل يوم، أو بها كلها.</p>
+  <h2>أدعية للوالد</h2><p class="sub">ثلاثون دعاءً، ادعُ له بواحد كل يوم، وبعدها أدعية من القرآن والسنة بمصادرها.</p>
   <div class="dcar" id="dcar" tabindex="0" aria-label="الأدعية"></div>
   <div class="dctl"><button id="dp" type="button">السابق</button><span id="dn"></span><button id="dnx" type="button">التالي</button></div>
+  <h2 style="margin-top:30px">من القرآن والسنة</h2><p class="sub">أدعية للميت والوالدين وردت في القرآن الكريم والسنة النبوية.</p>
+  <div class="dq" id="dq"></div>
   <p class="foot">نص المصحف وترتيب صفحاته من مصحف المدينة النبوية بخط مجمع الملك فهد لطباعة المصحف الشريف، وبيانات الكلمات والتوقيتات من Quran.com، والتلاوات من QuranicAudio، والتفسير الميسر وتفسير السعدي، والبحث بالنص الإملائي من مشروع تنزيل، والأذكار من حصن المسلم، والمواقيت بحساب تقويم أم القرى. آخر موضع قراءة والعدّادات تُحفظ في جهازك فقط.</p>
 </div></section>
 
@@ -595,6 +598,19 @@ function onOri(e){let h=null;if(typeof e.webkitCompassHeading==="number")h=e.web
 $("#cmp").onclick=async()=>{try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){const r=await DeviceOrientationEvent.requestPermission();if(r!=="granted"){toast("لم يُسمح باستخدام البوصلة");return}}
  addEventListener("deviceorientationabsolute",onOri);addEventListener("deviceorientation",onOri);$("#cmp").textContent="البوصلة تعمل: وجّه أعلى الجوال لأمامك";
  setTimeout(()=>{if(heading==null)toast("جهازك لا يدعم البوصلة، استخدم الدرجة المكتوبة")},3000)}catch(e){toast("جهازك لا يدعم البوصلة")}};
+
+/* ---------- sourced duas ---------- */
+const DQ=[
+ [1,"رَّبِّ ٱرۡحَمۡهُمَا كَمَا رَبَّيَانِي صَغِيرٗا","سورة الإسراء، الآية ٢٤"],
+ [1,"رَبَّنَا ٱغۡفِرۡ لِي وَلِوَٰلِدَيَّ وَلِلۡمُؤۡمِنِينَ يَوۡمَ يَقُومُ ٱلۡحِسَابُ","سورة إبراهيم، الآية ٤١"],
+ [1,"رَّبِّ ٱغۡفِرۡ لِي وَلِوَٰلِدَيَّ وَلِمَن دَخَلَ بَيۡتِيَ مُؤۡمِنٗا وَلِلۡمُؤۡمِنِينَ وَٱلۡمُؤۡمِنَٰتِۖ","سورة نوح، الآية ٢٨"],
+ [1,"رَبَّنَا ٱغۡفِرۡ لَنَا وَلِإِخۡوَٰنِنَا ٱلَّذِينَ سَبَقُونَا بِٱلۡإِيمَٰنِ وَلَا تَجۡعَلۡ فِي قُلُوبِنَا غِلّٗا لِّلَّذِينَ ءَامَنُواْ رَبَّنَآ إِنَّكَ رَءُوفٞ رَّحِيمٌ","سورة الحشر، الآية ١٠"],
+ [0,"اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الْأَبْيَضَ مِنَ الدَّنَسِ، وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ، وَأَهْلًا خَيْرًا مِنْ أَهْلِهِ، وَزَوْجًا خَيْرًا مِنْ زَوْجِهِ، وَأَدْخِلْهُ الْجَنَّةَ، وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ وَمِنْ عَذَابِ النَّارِ","رواه مسلم من حديث عوف بن مالك رضي الله عنه، في صلاة النبي ﷺ على الجنازة"],
+ [0,"اللَّهُمَّ اغْفِرْ لِأَحْمَدَ، وَارْفَعْ دَرَجَتَهُ فِي الْمَهْدِيِّينَ، وَاخْلُفْهُ فِي عَقِبِهِ فِي الْغَابِرِينَ، وَاغْفِرْ لَنَا وَلَهُ يَا رَبَّ الْعَالَمِينَ، وَافْسَحْ لَهُ فِي قَبْرِهِ، وَنَوِّرْ لَهُ فِيهِ","رواه مسلم من حديث أم سلمة رضي الله عنها، دعا به النبي ﷺ لأبي سلمة، ووضعنا اسم الوالد مكان اسمه"],
+ [0,"اللَّهُمَّ عَبْدُكَ وَابْنُ أَمَتِكَ، احْتَاجَ إِلَى رَحْمَتِكَ، وَأَنْتَ غَنِيٌّ عَنْ عَذَابِهِ، إِنْ كَانَ مُحْسِنًا فَزِدْ فِي حَسَنَاتِهِ، وَإِنْ كَانَ مُسِيئًا فَتَجَاوَزْ عَنْهُ","رواه الحاكم، وصححه الألباني في أحكام الجنائز"],
+ [0,"السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَلَاحِقُونَ، أَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ","رواه مسلم من حديث بريدة رضي الله عنه، يقال عند زيارة القبور"]
+];
+$("#dq").innerHTML=DQ.map(d=>`<div class="dqc"><p${d[0]?' class="hf"':""}>${d[0]?"﴿"+esc(d[1])+"﴾":"«"+esc(d[1])+"»"}</p><small>${esc(d[2])}</small></div>`).join("");
 
 }
 </script>
