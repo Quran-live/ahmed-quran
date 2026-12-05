@@ -24,7 +24,7 @@
    PICTURE: the open page fills the screen; everything else steps aside
    COLOUR and TYPE: night green #0b1f1a chrome, ivory #f7f1e3 page, gold #c9a45c; Tajawal UI, KFGQPC Hafs for the Quran
    LAYOUT: slim top bar, reading area, fixed bottom tabs with the player above them */
-@supports (height:100dvh){.pager{--ph:max(320px,calc(100dvh - var(--chrome,230px)))}}
+@supports (height:100dvh){.pager{--ph:max(320px,calc(100dvh - var(--chrome,230px) - var(--chx,0px)))}}
 .pager.nf .lns{visibility:hidden}
 @font-face{font-family:Hafs;src:url(hafs.woff2) format("woff2");font-display:block}
 :root{color-scheme:dark;--bg:#0b1f1a;--bg2:#10281f;--card:#132d25;--line:#2b4a3e;--gold:#c9a45c;--gold2:#e6cf9a;--ink:#f3ecdc;--mute:#a9b8ae;--paper:#f7f1e3;--pink:#1d2a24;--top:52px;--nav:calc(62px + env(safe-area-inset-bottom));--pl:0px}
@@ -70,7 +70,7 @@ main{padding-top:var(--top);padding-bottom:calc(var(--nav) + var(--pl))}
 .fsz{display:none;gap:2px}.cont .fsz{display:flex}
 .fsz button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--gold2)}
 /* pages */
-.pager{--ph:max(320px,calc(100vh - var(--chrome,230px)));display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;height:var(--ph);scrollbar-width:none;overscroll-behavior-x:contain;background:var(--paper)}
+.pager{--ph:max(320px,calc(100vh - var(--chrome,230px) - var(--chx,0px)));display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;height:var(--ph);scrollbar-width:none;overscroll-behavior-x:contain;background:var(--paper)}
 .pager::-webkit-scrollbar{display:none}
 @media (min-width:900px) and (min-aspect-ratio:23/20){.pager .pg{flex:0 0 50%}.pager .pg:nth-child(even){scroll-snap-align:none}.pager .pg:nth-child(odd) .pgi{border-inline-end:1px solid #d9c9a0}.pager .pgi{max-width:min(100%,calc(var(--ph) * .7))}.pager .pg:nth-child(odd){justify-content:flex-end}.pager .pg:nth-child(even){justify-content:flex-start}}
 .pg{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;height:100%;display:flex;justify-content:center;color:var(--pink)}
@@ -399,7 +399,7 @@ const norm=s=>s.replace(/[ً-ٰٟۖ-ۭـ]/g,"").replace(/[ٱأإآ]/g,"ا").repl
 /* layout heights */
 const vpW=()=>document.documentElement.clientWidth||innerWidth,vpH=()=>document.documentElement.clientHeight||innerHeight;
 function setH(){const r=document.documentElement;const top=$(".top").offsetHeight,bar=$("#qbar").offsetHeight,nav=$("#nav").offsetHeight,pl=$("#pl").classList.contains("on")?$("#pl").offsetHeight:0;
- r.style.setProperty("--pl",pl+"px");const c=(top+bar+nav+pl)+"px";if(r.style.getPropertyValue("--chrome")!==c)r.style.setProperty("--chrome",c)}
+ r.style.setProperty("--pl",pl+"px");const c=(top+bar+nav+pl)+"px";if(r.style.getPropertyValue("--chrome")!==c)r.style.setProperty("--chrome",c);if(D)fixPH()}
 
 /* routing */
 const VIEWS=["quran","adhkar","tasbeeh","prayer","father"];
@@ -420,7 +420,7 @@ const V=g=>{const[s,a]=sa(g);return D.v[s-1][a-1]};
 /* ---------- page mode ---------- */
 const pager=$("#pager");let built=false;
 function buildPager(){pager.innerHTML=Array.from({length:604},(_,i)=>`<div class="pg" id="p${i+1}" data-p="${i+1}"></div>`).join("");built=true;
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)renderPage(+e.target.dataset.p)}),{root:pager,rootMargin:"0px 120% 0px 120%"});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){renderPage(+e.target.dataset.p);if(e.target.dataset.d)fit(e.target)}}),{root:pager,rootMargin:"0px 120% 0px 120%"});
  $$(".pg").forEach(p=>io.observe(p))}
 function pageSurahs(p){const set=new Set();D.p[p-1].forEach(([l,t])=>t.forEach(x=>set.add(sa(x[0])[0])));return[...set]}
 function renderPage(p){const el=$("#p"+p);if(!el||el.dataset.r)return;el.dataset.r=1;
@@ -445,12 +445,12 @@ function renderPage(p){const el=$("#p"+p);if(!el||el.dataset.r)return;el.dataset
  const v=V(first),ss=pageSurahs(p).map(s=>D.n[s-1]);
  el.innerHTML=`<div class="pgi${p<=2?" p12":""}"><div class="ph"><span>${esc("سورة "+ss.join(" · "))}</span><span>الجزء ${ar(v[2])}</span></div><div class="lns hf">${h}</div><div class="pgf">${ar(p)}</div></div>`;
  fit(el);markNow(el)}
-function fit(el){const lns=el.querySelector(".lns");if(!lns)return;const W=lns.clientWidth,H=lns.clientHeight;if(!W||!H)return;
+function fit(el){const lns=el.querySelector(".lns");if(!lns)return;const W=lns.clientWidth,H=lns.clientHeight;if(!W||!H)return;delete el.dataset.d;
  lns.style.fontSize="20px";const L=[...lns.querySelectorAll(".ln")].filter(l=>!l.classList.contains("sh")&&!l.classList.contains("bs"));
- let mx=1;L.forEach(l=>{l.style.width="max-content";l.style.gap=".2em";mx=Math.max(mx,l.offsetWidth);l.style.width="";l.style.gap=""});
- const n=el.querySelector(".p12")?lns.children.length+3:15;
+ L.forEach(l=>{l.style.width="max-content";l.style.gap=".2em"});const ws=L.map(l=>l.offsetWidth);L.forEach(l=>{l.style.width="";l.style.gap=""});
+ const mx=Math.max(1,...ws),n=el.querySelector(".p12")?lns.children.length+3:15;
  const f=Math.min(20*W/mx*.98,H/n/1.7);lns.style.fontSize=f.toFixed(2)+"px"}
-function refit(){$$(".pg[data-r]").forEach(fit)}
+function refit(){const v=new Set([curP,two?(curP%2?curP+1:curP-1):0]);$$(".pg[data-r]").forEach(e=>{if(v.has(+e.dataset.p))fit(e);else e.dataset.d=1})}
 let two=false;const span=()=>two?2:1;
 const MQ2=matchMedia("(min-width:900px) and (min-aspect-ratio:23/20)");function setTwo(){two=MQ2.matches;pager.classList.toggle("two",two)}
 function pageNow(){return Math.min(604,Math.max(1,Math.round(Math.abs(pager.scrollLeft)/pager.clientWidth)*span()+1))}
@@ -564,9 +564,13 @@ $("#tClose").onclick=closeTaf;$("#tsheet").addEventListener("click",e=>{if(e.tar
 
 /* ---------- boot ---------- */
 let pw=0,ph0=0;
-function snapNow(){if(!built||mode!=="p"||!pager.clientWidth)return;rzLock=Date.now()+600;setTwo();refit();
+let chx=0,snapT;function fixPH(){if(!pager.offsetParent)return;const pl=$("#pl"),lim=Math.min($("#nav").getBoundingClientRect().top,pl.classList.contains("on")?pl.getBoundingClientRect().top:1e9);
+ const want=Math.floor(lim-pager.getBoundingClientRect().top-scrollY),d=pager.offsetHeight-want;
+ if(want>320&&Math.abs(d)>1){chx+=d;document.documentElement.style.setProperty("--chx",chx+"px")}}
+function snapNow(){if(!built||mode!=="p"||!pager.clientWidth)return;rzLock=Date.now()+600;fixPH();setTwo();refit();
  const p=curP,ix=Math.floor((p-1)/span());renderPage(p);if(two)renderPage(p%2?p+1:p-1);
- pager.scrollLeft=-ix*pager.clientWidth*(getComputedStyle(pager).direction==="rtl"?1:-1);loc()}
+ pager.style.scrollSnapType="none";pager.scrollLeft=-ix*pager.clientWidth*(getComputedStyle(pager).direction==="rtl"?1:-1);loc();
+ clearTimeout(snapT);snapT=setTimeout(()=>{pager.style.scrollSnapType=""},350)}
 if(window.ResizeObserver)new ResizeObserver(()=>{const w=pager.clientWidth,h=pager.clientHeight;if(!w||(w===pw&&h===ph0))return;pw=w;ph0=h;snapNow()}).observe(pager);
 addEventListener("resize",()=>{setH();if(!window.ResizeObserver)snapNow()});
 MQ2.addEventListener?MQ2.addEventListener("change",snapNow):MQ2.addListener(snapNow);
@@ -575,7 +579,7 @@ function fontReady(){return new Promise(res=>{const t0=Date.now();const ok=()=>{
 fetch("m.json").then(r=>r.json()).then(d=>{D=d;D.v.forEach(s=>CUM.push(CUM[CUM.length-1]+s.length));
  for(let j=1,g=0;j<=30;j++){while(D.v[sa(g)[0]-1][sa(g)[1]-1][2]<j)g++;JZ.push(g)}
  buildPager();setTwo();setH();
- pager.classList.add("nf");fontReady().then(()=>{pager.classList.remove("nf");refit();setMode(mode,mode==="c"?gOf(curS,1):D.p[curP-1][0][1][0][0]);adh();dailyInit();route()})
+ pager.classList.add("nf");fontReady().then(()=>{pager.classList.remove("nf");fixPH();refit();setMode(mode,mode==="c"?gOf(curS,1):D.p[curP-1][0][1][0][0]);adh();dailyInit();route();[0,400,1200,3000].forEach(t=>setTimeout(fixPH,t))})
 }).catch(()=>{$("#cv").hidden=false;$("#cv").innerHTML=`<div class="state">تعذّر تحميل المصحف، أعد فتح الصفحة.</div>`});
 route();
 
